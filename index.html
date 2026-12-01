@@ -138,14 +138,15 @@ section.block.alt{background:var(--alt)}
 .pray{display:grid;grid-template-columns:380px 1fr;gap:34px;align-items:start;padding-bottom:60px}
 @media(max-width:820px){.pray{grid-template-columns:1fr}.beads{max-width:360px;margin:0 auto}}
 .beads{position:relative;background:#fff;border:6px double var(--gold);overflow:hidden}
-.beads svg{width:100%;height:auto;aspect-ratio:300/480;display:block}
+.beads{aspect-ratio:300/480}
+.beads svg{position:absolute;left:0;top:0;display:block;transform-origin:0 0;will-change:transform;transition:transform .75s cubic-bezier(.65,0,.35,1)}
 .bead .bd{transition:transform .35s;transform-box:fill-box;transform-origin:center}
 .bead.cur .bd{transform:scale(1.18)}
 #glow{transition:opacity .3s;pointer-events:none}
 .bzoom{position:absolute;right:8px;bottom:8px;min-height:36px;padding:0 12px;border:1px solid rgba(90,70,40,.35);background:rgba(255,255,255,.92);color:#4a3a2c;font:700 .7rem Lato,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border-radius:2px}
 .bzoom:hover{background:#fff}
 .bzoom:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.bead .bd{transition:none}}
+@media (prefers-reduced-motion:reduce){.bead .bd,.beads svg{transition:none}}
 .guide{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:40px;align-items:start;padding:10px 0 70px}
 @media(max-width:820px){.guide{grid-template-columns:1fr}}
 .guide ol{padding-left:22px;margin:0}
@@ -323,7 +324,7 @@ footer .copy-r{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding
   .pray{gap:10px;padding-bottom:30px}
   .pray aside{position:sticky;top:68px;z-index:6;background:var(--bg);margin:0 -20px;padding:6px 20px 8px;border-bottom:1px solid var(--line);box-shadow:0 6px 12px -10px rgba(0,0,0,.4)}
   .beads{border-width:4px}
-  .beads svg{aspect-ratio:auto;height:180px}
+  .beads{aspect-ratio:auto;height:180px}
   .bzoom{min-height:44px;right:6px;bottom:6px;font-size:.65rem}
   .mimg{display:none}
   .step{min-height:0;padding:0}
@@ -488,7 +489,7 @@ footer .copy-r{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding
     <div class="tabs" id="chooser"></div>
     <div class="pray">
       <aside>
-        <div class="beads"><svg id="beadSvg" viewBox="0 0 300 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Rangkaian manik Rosario"></svg><button type="button" class="bzoom" id="beadZoom" aria-pressed="false" aria-label="Lihat seluruh rangkaian Rosario">Lihat semua</button></div>
+        <div class="beads"><svg id="beadSvg" viewBox="0 0 300 480" preserveAspectRatio="none" role="img" aria-label="Rangkaian manik Rosario"></svg><button type="button" class="bzoom" id="beadZoom" aria-pressed="false" aria-label="Lihat seluruh rangkaian Rosario">Lihat semua</button></div>
         <div class="mimg"><img id="mysImg" alt=""></div>
       </aside>
       <div>
@@ -929,9 +930,8 @@ const NS="http://www.w3.org/2000/svg";
   const mk=(t,a,p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
   svg.innerHTML=`<defs>
   <linearGradient id="gSil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfb"/><stop offset=".45" stop-color="#b9bbbe"/><stop offset=".7" stop-color="#eef0f2"/><stop offset="1" stop-color="#85888c"/></linearGradient>
-  <radialGradient id="gGlow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset=".45" stop-color="#f0b84a" stop-opacity=".45"/><stop offset="1" stop-color="#f0b84a" stop-opacity="0"/></radialGradient>
-  <filter id="fShadow" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="1.2" dy="2" stdDeviation="1.3" flood-color="#3a2a14" flood-opacity=".35"/></filter></defs>`;
-  const cam=mk("g",{id:"beadCam"}),glow=mk("circle",{id:"glow",r:22,fill:"url(#gGlow)"},cam),R=mk("g",{filter:"url(#fShadow)"},cam);
+  <radialGradient id="gGlow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset=".45" stop-color="#f0b84a" stop-opacity=".45"/><stop offset="1" stop-color="#f0b84a" stop-opacity="0"/></radialGradient></defs>`;
+  const glow=mk("circle",{id:"glow",r:22,fill:"url(#gGlow)"}),R=mk("g",{});
   window.BEADPOS={};
   // lingkaran oval
   const cx=150,cy=268,rx=125,ry=205,N=3000,pts=[],len=[0],G=.2;
@@ -963,19 +963,18 @@ const NS="http://www.w3.org/2000/svg";
   const cr=mk("g",{class:"cross",id:"b-cross"},R);
   mk("image",{href:"img/rosario/salib.webp",x:cx-45.5,y:CT,width:91,height:154.4},cr);
   BEADPOS.cross=[cx,CT+72];
-  // kamera
-  const cam_={x:W/2,y:H/2,s:1},vis=()=>{const r=svg.getBoundingClientRect();if(!r.width)return [W,H];const k=Math.max(r.width/W,r.height/H);return [r.width/k,r.height/k]};
-  let raf=0,over=false;const red=matchMedia("(prefers-reduced-motion: reduce)");
-  const apply=c=>cam.setAttribute("transform",`translate(${W/2} ${H/2}) scale(${c.s.toFixed(4)}) translate(${(-c.x).toFixed(2)} ${(-c.y).toFixed(2)})`);
+  // kamera: geser dan skala elemen svg dengan CSS transform (dikerjakan GPU)
+  const box=svg.parentNode,zoomFor=(id,vw,vh)=>Math.min(3,Math.max(vh<240?1.9:1.45,Math.min(vw,vh)/(id==="cross"?175:115)));
+  let k0=1,Smax=1,cw=W,ch=H,over=false;
+  const layout=()=>{cw=box.clientWidth;ch=box.clientHeight;if(!cw)return false;k0=Math.max(cw/W,ch/H);Smax=zoomFor("L1",cw/k0,ch/k0);svg.style.width=W*k0*Smax+"px";svg.style.height=H*k0*Smax+"px";return true};
   window.focusBead=(id,instant)=>{const p=BEADPOS[id];if(!p)return;glow.setAttribute("cx",p[0]);glow.setAttribute("cy",p[1]);glow.setAttribute("r",id==="cross"?44:id==="L0"?30:20);
-    const [vw,vh]=vis();let tg;
-    if(over){const s=Math.min(vw/W,vh/H)*.96;tg={x:W/2,y:H/2,s}}
-    else{const s=Math.min(3,Math.max(vh<240?1.9:1.45,Math.min(vw,vh)/(id==="cross"?175:115)));tg={x:p[0],y:p[1],s}}
-    cancelAnimationFrame(raf);if(instant||red.matches){Object.assign(cam_,tg);apply(cam_);return}
-    const f={...cam_},t0=performance.now(),D=750,e=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
-    const step=now=>{const q=e(Math.min(1,(now-t0)/D));cam_.x=f.x+(tg.x-f.x)*q;cam_.y=f.y+(tg.y-f.y)*q;cam_.s=f.s+(tg.s-f.s)*q;apply(cam_);if(q<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+    if(!svg.style.width)instant=true;
+    if(instant&&!layout())return;
+    const vw=cw/k0,vh=ch/k0,s=over?Math.min(vw/W,vh/H)*.96:zoomFor(id,vw,vh),x=over?W/2:p[0],y=over?H/2:p[1];
+    if(instant)svg.style.transition="none";
+    svg.style.transform=`translate(${(cw/2-x*k0*s).toFixed(1)}px,${(ch/2-y*k0*s).toFixed(1)}px) scale(${(s/Smax).toFixed(4)})`;
+    if(instant){svg.getBoundingClientRect();svg.style.transition=""}};
   window.toggleBeadView=()=>{over=!over;beadZoom.textContent=over?"Perbesar":"Lihat semua";beadZoom.setAttribute("aria-pressed",over);focusBead(steps[rs.i].bead)};
-  apply(cam_);
 })();
 function moveHalo(id){focusBead(id)}
 let rs=store.get("rosario",{key:todayKey,i:0,day:now.toDateString()});
