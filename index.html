@@ -820,7 +820,6 @@ const CATS=[
 const IMG={gembira:"img/gembira.jpg",terang:"img/pembaptisan.jpg",sedih:"img/pieta-bouguereau.jpg",mulia:"img/kebangkitan.jpg"};
 const CPOS={santo:"center 25%",sebelummisa:"50% 60%",litani:"center 30%",arwah:"center 15%"};
 const CIMG={santo:"img/semua-orang-kudus.jpg",litani:"img/litani.jpg",sebelummisa:"img/sebelum-misa.jpg",harian:"img/doa-malam.jpg",umum:"img/doa-umum.jpg",tritunggal:"img/tritunggal.jpg",ekaristi:"img/monstrans.jpg",rohkudus:"img/pentakosta.jpg",maria:"img/maria.jpg",misa:"img/misa.jpg",lain:"img/jalan-salib.jpg",arwah:"img/arwah-kristus.jpg"};
-const DIMG={terang:{4:"img/ekaristi.jpg"},sedih:{2:"img/ecce.jpg",3:"img/salib-tegak.jpg",4:"img/salib.jpg"},mulia:{0:"img/kebangkitan.jpg",2:"img/pentakosta.jpg"}};
 const ORDLA=["Primum","Secundum","Tertium","Quartum","Quintum"];
 const MYSLA={
  gembira:{adj:"gaudiosum",items:["Annuntiatio","Visitatio","Nativitas Domini","Praesentatio in Templo","Inventio in Templo"]},
@@ -986,7 +985,7 @@ function show(){
   beadSvg.querySelectorAll(".bead,.cross,.medal").forEach(el=>el.classList.remove("cur","done"));
   done.forEach(b=>{const el=document.getElementById("b-"+b);el&&el.classList.add("done")});
   const cur=document.getElementById("b-"+st.bead);cur&&(cur.classList.remove("done"),cur.classList.add("cur"));moveHalo(st.bead);
-  const di=st.myst?st.myst.n-1:-1,src=(DIMG[rs.key]&&DIMG[rs.key][di])||IMG[rs.key];if(!mysImg.src.endsWith(src))mysImg.src=src;
+  if(!mysImg.src.endsWith(IMG[rs.key]))mysImg.src=IMG[rs.key];
   rs.day=now.toDateString();store.set("rosario",rs);
 }
 /* kotak doa Rosario tetap: tinggi = doa terpanjang */
