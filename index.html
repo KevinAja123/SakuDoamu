@@ -243,7 +243,7 @@ footer .copy-r{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding
 .why-intro h2{font-size:1.7rem;margin:6px 0 10px}
 .why-intro p{color:var(--muted);margin:0}
 @media(max-width:820px){.why-intro{grid-template-columns:1fr;gap:18px}.why-intro img{max-width:260px;margin:0 auto}.why{grid-template-columns:1fr 1fr;gap:10px}.why>div{padding:14px}.why p{font-size:.85rem}}
-@media(max-width:420px){.why{grid-template-columns:1fr}}
+@media(max-width:420px){.why{grid-template-columns:1fr}.navbar .container{gap:8px}.tools{gap:4px}.lang button{padding:7px 7px}.logo{gap:7px}.logo svg{width:20px;height:28px}.logo b{font-size:1rem}}
 .phead.pic{background-size:cover}
 .phead.pic{padding:110px 0 100px;background-size:cover}
 .phead.pic::before{background:linear-gradient(90deg,rgba(14,10,8,.88) 0%,rgba(14,10,8,.55) 40%,rgba(14,10,8,.05) 75%)}
@@ -377,16 +377,16 @@ footer .copy-r{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding
   <div class="container">
     <a class="logo" href="#beranda"><svg viewBox="0 0 26 34" aria-hidden="true"><path fill="currentColor" d="M10.5 0h5v9h10.5v5H15.5v20h-5V14H0V9h10.5z"/></svg><b>Saku Doa-mu</b></a>
     <nav class="menu" id="menu">
-      <a href="#beranda" data-nav="beranda">Beranda</a>
-      <a href="#rosario" data-nav="rosario">Rosario</a>
-      <a href="#doa" data-nav="doa">Kumpulan Doa</a>
-      <a href="#pengakuan" data-nav="pengakuan">Pemeriksaan Batin</a>
-      <a href="#katekismus" data-nav="katekismus">Katekismus</a>
-      <a href="#seni" data-nav="seni">Seni</a>
-      <div class="fsrow"><span>Ukuran huruf</span><button class="tbtn" data-fs="-1" aria-label="Perkecil huruf">A−</button><button class="tbtn" data-fs="1" aria-label="Perbesar huruf">A+</button></div>
+      <a href="#beranda" data-nav="beranda" data-en="Home">Beranda</a>
+      <a href="#rosario" data-nav="rosario" data-en="Rosary">Rosario</a>
+      <a href="#doa" data-nav="doa" data-en="Prayers">Kumpulan Doa</a>
+      <a href="#pengakuan" data-nav="pengakuan" data-en="Examination of Conscience">Pemeriksaan Batin</a>
+      <a href="#katekismus" data-nav="katekismus" data-en="Catechism">Katekismus</a>
+      <a href="#seni" data-nav="seni" data-en="Art">Seni</a>
+      <div class="fsrow"><span data-en="Text size">Ukuran huruf</span><button class="tbtn" data-fs="-1" aria-label="Perkecil huruf">A−</button><button class="tbtn" data-fs="1" aria-label="Perbesar huruf">A+</button></div>
     </nav>
     <div class="tools">
-      <div class="lang" id="langSeg" role="group" aria-label="Bahasa doa"><button data-l="id">ID</button><button data-l="la">LA</button></div>
+      <div class="lang" id="langSeg" role="group" aria-label="Bahasa doa"><button data-l="id">ID</button><button data-l="la">LA</button><button data-l="en">EN</button></div>
       <button class="tbtn fsbtn" data-fs="-1" title="Perkecil huruf" aria-label="Perkecil huruf">A−</button><button class="tbtn fsbtn" data-fs="1" title="Perbesar huruf" aria-label="Perbesar huruf">A+</button>
       <button class="tbtn" id="themeBtn" title="Mode gelap/terang" aria-label="Mode gelap atau terang"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:block;margin:auto"><path d="M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5z"/></svg></button>
       <button class="tbtn burger" id="burger" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="display:block;margin:auto"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -401,7 +401,7 @@ footer .copy-r{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding
       <div class="kicker">Doa harian umat Katolik</div>
       <h1>Saku Doa-mu</h1>
       <p>Berdoa Rosario langkah demi langkah dan temukan doa-doa Gereja dalam bahasa Indonesia dan Latin.</p>
-      <a class="btn" href="#rosario">Doa Rosario</a><a class="btn outline" href="#doa">Kumpulan Doa</a>
+      <a class="btn" href="#rosario" data-en="Pray the Rosary">Doa Rosario</a><a class="btn outline" href="#doa" data-en="Prayers">Kumpulan Doa</a>
     </div>
   </div>
 
@@ -412,7 +412,7 @@ footer .copy-r{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding
         <div class="label" id="todayLabel"></div>
         <h2 id="todayTitle"></h2>
         <ol id="todayList"></ol>
-        <a class="btn" href="#rosario">Mulai Berdoa</a>
+        <a class="btn" href="#rosario" data-en="Start Praying">Mulai Berdoa</a>
       </div>
     </div>
   </div>
@@ -439,7 +439,7 @@ footer .copy-r{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding
         <div class="label">Sakramen Tobat</div>
         <h2>Bersiap untuk Pengakuan Dosa</h2>
         <p>Periksa batin dengan panduan pertanyaan, pelajari tata cara pengakuan, lalu doakan Doa Tobat untuk menyatakan penyesalan dan niat memperbaiki hidup. Bisa juga dipakai untuk refleksi pribadi setiap malam.</p>
-        <a class="btn" href="#pengakuan">Pemeriksaan Batin</a> <a class="btn light" href="#doa" data-cat="umum" data-open="Saya Mengaku|Doa Tobat" style="margin-top:8px">Doa Tobat</a>
+        <a class="btn" href="#pengakuan" data-en="Examine Your Conscience">Pemeriksaan Batin</a> <a class="btn light" href="#doa" data-cat="umum" data-open="Saya Mengaku|Doa Tobat" style="margin-top:8px" data-en="Act of Contrition">Doa Tobat</a>
       </div>
     </div>
   </section>
@@ -451,7 +451,7 @@ footer .copy-r{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding
         <div class="label">Bunda Maria</div>
         <h2>Malaikat Tuhan</h2>
         <p>Tradisi Gereja mengajak kita berhenti sejenak pada pukul 06.00, 12.00, dan 18.00 untuk mengenang kabar gembira bahwa Sabda telah menjadi daging.</p>
-        <a class="btn" href="#doa" data-cat="maria" data-open="Malaikat Tuhan (Angelus)">Doakan Malaikat Tuhan</a>
+        <a class="btn" href="#doa" data-cat="maria" data-open="Malaikat Tuhan (Angelus)" data-en="Pray the Angelus">Doakan Malaikat Tuhan</a>
       </div>
       <img class="gilt" src="img/sassoferrato.jpg" alt="Lukisan Bunda Maria dan Kanak-kanak Yesus">
     </div>
@@ -471,7 +471,7 @@ footer .copy-r{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding
         <div class="label">Untuk Arwah</div>
         <h2 style="font-size:2rem;margin:8px 0 14px">Mendoakan yang Telah Mendahului Kita</h2>
         <p style="color:var(--muted)">Gereja mengajak kita mengenang dan mendoakan jiwa-jiwa orang beriman yang telah meninggal, terutama keluarga dan sahabat kita, agar mereka beroleh istirahat kekal dalam kerahiman Allah.</p>
-        <a class="btn" href="#doa" data-cat="arwah" data-open="Istirahat Kekal|Doa untuk Orang Tua yang Telah Meninggal">Doa untuk Arwah</a>
+        <a class="btn" href="#doa" data-cat="arwah" data-open="Istirahat Kekal|Doa untuk Orang Tua yang Telah Meninggal" data-en="Pray for the Departed">Doa untuk Arwah</a>
         <figure style="margin:30px 0 0"><img class="gilt" src="img/semua-orang-kudus.jpg" alt="Lukisan para kudus menyembah Allah Tritunggal" style="width:100%"><figcaption style="font-size:.8rem;color:var(--muted);margin-top:8px">Albrecht Dürer, <em>Pemujaan Tritunggal Mahakudus</em> (Semua Orang Kudus), 1511</figcaption></figure>
       </div>
     </div>
@@ -482,7 +482,7 @@ footer .copy-r{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding
         <div class="label">Gereja Terdekat</div>
         <h2>Temukan Gereja Katolik di Sekitar Anda</h2>
         <p>Ingin mengikuti Misa, mengaku dosa, atau berdoa di depan Sakramen Mahakudus? Cari gereja dan kapel Katolik terdekat lengkap dengan alamat dan rutenya.</p>
-        <a class="btn" href="https://www.google.com/maps/search/Gereja+Katolik/" target="_blank" rel="noopener">Cari Gereja Katolik Terdekat</a>
+        <a class="btn" href="https://www.google.com/maps/search/Gereja+Katolik/" target="_blank" rel="noopener" data-en="Find a Nearby Catholic Church">Cari Gereja Katolik Terdekat</a>
         <p class="muted" style="font-size:.82rem;margin-top:12px">Membuka Google Maps. Izinkan akses lokasi agar hasilnya sesuai tempat Anda. Jadwal Misa dan pengakuan dosa sebaiknya dicek di warta atau media sosial paroki.</p>
       </div>
       <img class="gilt" src="img/gereja.jpg" alt="Lukisan interior gereja dengan cahaya dari jendela tinggi">
@@ -492,7 +492,7 @@ footer .copy-r{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding
 
 <!-- ROSARIO -->
 <main class="view" id="v-rosario">
-  <div class="phead pic" style="background-image:url(img/dominikus.jpg);background-position:center 6%"><div class="container"><div class="crumb">Beranda / Rosario</div><h1>Doa Rosario</h1><p>Ketuk kartu doa atau tombol Lanjut untuk berpindah ke doa berikutnya.</p></div></div>
+  <div class="phead pic" style="background-image:url(img/dominikus.jpg);background-position:center 6%"><div class="container"><div class="crumb" data-en="Home / Rosary">Beranda / Rosario</div><h1 data-en="The Holy Rosary">Doa Rosario</h1><p data-en="Tap the prayer card or the Next button to move to the next prayer.">Ketuk kartu doa atau tombol Lanjut untuk berpindah ke doa berikutnya.</p></div></div>
   <div class="container">
     <div class="tabs" id="chooser"></div>
     <div class="pray">
@@ -509,10 +509,10 @@ footer .copy-r{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding
           <div class="progress"><i id="prog"></i></div>
         </div>
         <div class="controls">
-          <button class="btn light" id="prevBtn">‹ Kembali</button>
+          <button class="btn light" id="prevBtn" data-en="‹ Back">‹ Kembali</button>
           <button class="btn" id="nextBtn">Lanjut ›</button>
         </div>
-        <div class="hint">Tombol spasi / panah kanan untuk lanjut · <a href="#" id="resetBtn">Mulai ulang</a></div>
+        <div class="hint"><span data-en="Space bar / right arrow to continue">Tombol spasi / panah kanan untuk lanjut</span> · <a href="#" id="resetBtn" data-en="Start over">Mulai ulang</a></div>
       </div>
     </div>
     <div class="sec-title" style="margin-top:20px"><div class="label">Rosario Suci</div><h2>Mengapa Berdoa Rosario?</h2><p>Rosario adalah ringkasan Injil: sambil mendaraskan Salam Maria, kita merenungkan hidup Yesus bersama Bunda-Nya.</p><div class="divider"></div></div>
@@ -546,12 +546,12 @@ footer .copy-r{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding
 
 <!-- DOA -->
 <main class="view" id="v-doa">
-  <div class="phead" style="background-image:url(img/gereja.jpg);background-position:center 40%"><div class="container"><div class="crumb">Beranda / Kumpulan Doa</div><h1>Kumpulan Doa</h1><p>Doa-doa Gereja Katolik dalam bahasa Indonesia dan Latin.</p></div></div>
+  <div class="phead" style="background-image:url(img/gereja.jpg);background-position:center 40%"><div class="container"><div class="crumb" data-en="Home / Prayers">Beranda / Kumpulan Doa</div><h1 data-en="Prayers">Kumpulan Doa</h1><p data-en="Catholic prayers in Indonesian, Latin, and English.">Doa-doa Gereja Katolik dalam bahasa Indonesia, Latin, dan Inggris.</p></div></div>
   <div class="container doa-wrap">
-    <aside class="side"><h4>Kategori</h4><nav id="sideNav"></nav></aside>
+    <aside class="side"><h4 data-en="Categories">Kategori</h4><nav id="sideNav"></nav></aside>
     <div>
-      <label class="sr" for="q">Cari doa</label>
-      <input class="search" id="q" placeholder="Cari doa… misalnya Malaikat Tuhan, Roh Kudus">
+      <label class="sr" for="q" data-en="Search prayers">Cari doa</label>
+      <input class="search" id="q" placeholder="Cari doa… misalnya Malaikat Tuhan, Roh Kudus" data-en-ph="Search prayers… e.g. Angelus, Holy Spirit">
       <div id="cats"></div>
     </div>
   </div>
@@ -680,11 +680,11 @@ footer .copy-r{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding
 <footer>
   <div class="container">
     <div class="cols">
-      <div><h4>Saku Doa-mu</h4><p>Teman doa harian umat Katolik. Teks doa mengikuti versi umum Gereja Katolik Indonesia, tersedia dalam bahasa Indonesia dan Latin.</p></div>
-      <div><h4>Menu</h4><a href="#beranda">Beranda</a><a href="#rosario">Doa Rosario</a><a href="#doa">Kumpulan Doa</a><a href="#pengakuan">Pemeriksaan Batin</a><a href="#katekismus">Katekismus Singkat</a><a href="#seni">Seni Katolik</a><a href="https://www.google.com/maps/search/Gereja+Katolik/" target="_blank" rel="noopener">Gereja Terdekat</a></div>
+      <div><h4>Saku Doa-mu</h4><p>Teman doa harian umat Katolik. Teks doa mengikuti versi umum Gereja Katolik Indonesia, tersedia dalam bahasa Indonesia, Latin, dan Inggris.</p></div>
+      <div><h4>Menu</h4><a href="#beranda" data-en="Home">Beranda</a><a href="#rosario" data-en="The Holy Rosary">Doa Rosario</a><a href="#doa" data-en="Prayers">Kumpulan Doa</a><a href="#pengakuan" data-en="Examination of Conscience">Pemeriksaan Batin</a><a href="#katekismus" data-en="Short Catechism">Katekismus Singkat</a><a href="#seni" data-en="Catholic Art">Seni Katolik</a><a href="https://www.google.com/maps/search/Gereja+Katolik/" target="_blank" rel="noopener" data-en="Nearest Church">Gereja Terdekat</a></div>
     </div>
-    <div class="install" id="installBox"><b>Pasang Saku Doa-mu di HP</b><span>Android (Chrome): menu ⋮ → <i>Instal aplikasi</i> / <i>Tambahkan ke Layar utama</i>. iPhone (Safari): tombol Bagikan → <i>Tambahkan ke Layar Utama</i>.</span><button class="btn" id="installBtn" data-install>Pasang Sekarang</button></div>
-    <dialog class="idlg" id="installDlg" aria-labelledby="idlgT"><h2 id="idlgT">Pasang Saku Doa-mu</h2><ol id="installHelp"></ol><button type="button" class="btn" id="idlgClose">Tutup Petunjuk</button></dialog>
+    <div class="install" id="installBox"><b data-en="Install Saku Doa-mu on your phone">Pasang Saku Doa-mu di HP</b><span>Android (Chrome): menu ⋮ → <i>Instal aplikasi</i> / <i>Tambahkan ke Layar utama</i>. iPhone (Safari): tombol Bagikan → <i>Tambahkan ke Layar Utama</i>.</span><button class="btn" id="installBtn" data-install data-en="Install Now">Pasang Sekarang</button></div>
+    <dialog class="idlg" id="installDlg" aria-labelledby="idlgT"><h2 id="idlgT">Pasang Saku Doa-mu</h2><ol id="installHelp"></ol><button type="button" class="btn" id="idlgClose" data-en="Close Instructions">Tutup Petunjuk</button></dialog>
     <div class="copy-r">© Saku Doa-mu</div>
   </div>
 </footer>
@@ -840,6 +840,521 @@ const CATS=[
 ];
 
 
+const DOA_EN={};
+// Litany helper: lines "invocation|response-key"; shared openings/closings.
+const R={k:"have mercy on us",d:"pray for us",s:"save us",bj:"deliver us, O Jesus",bt:"deliver us, O Lord",m:"we ask You, hear us"};
+const OPEN="Lord, have mercy on us.\nChrist, have mercy on us.\nLord, have mercy on us.\nChrist, hear us.\nChrist, graciously hear our prayer.\n\nGod the Father in heaven, have mercy on us.\nGod the Son, Redeemer of the world, have mercy on us.\nGod the Holy Spirit, have mercy on us.\nMost Holy Trinity, one God, have mercy on us.";
+const LAMB=(w)=>`Lamb of God, who take away the sins of the world, spare us, O ${w}.\nLamb of God, who take away the sins of the world, graciously hear our prayer, O ${w}.\nLamb of God, who take away the sins of the world, have mercy on us${w==="Jesus"?", O Jesus":""}.`;
+const L=(block,key)=>block.trim().split("\n").map(x=>`${x.trim()}, ${R[key]}.`).join("\n");
+const LIT={R,OPEN,LAMB,L};
+Object.assign(DOA_EN,{
+"Doa Pagi":["Morning Prayer","Most good God, thank You for the night's rest and for the new day You have given me. I offer You my whole day: my thoughts, my words, and my actions. Guide me today to live according to Your will, to avoid sin, and to do good to others. Protect my family and all those I love. Through Christ our Lord. Amen."],
+"Persembahan Hari":["Morning Offering","O Jesus, through the Immaculate Heart of Mary, I offer You my prayers, works, joys, and sufferings of this day, in union with the Holy Sacrifice of the Mass throughout the world, for all the intentions of Your Sacred Heart: the salvation of souls, reparation for sin, and the reunion of all Christians. I offer them also for the intentions of the Holy Father this month. Amen."],
+"Doa Sebelum Bekerja":["Prayer Before Work","Direct, we beseech You, O Lord, all our actions by Your inspiration, and carry them on by Your gracious help, that every prayer and work of ours may always begin from You, and through You be happily ended. Through Christ our Lord. Amen."],
+"Doa Sesudah Bekerja":["Prayer After Work","Thank You, Father, for the strength and the chance to work today. I offer You all my effort and weariness. Make up for what is lacking, and bless the fruit of my work for my family and for others. Through Christ our Lord. Amen."],
+"Doa Sebelum Belajar":["Prayer Before Study","O God, source of all wisdom, enlighten my mind with Your Holy Spirit. Give me diligence to study, sharpness to understand, and memory to keep what I learn. May I use the knowledge I receive for Your glory and the good of others. Through Christ our Lord. Amen."],
+"Doa Sesudah Belajar":["Prayer After Study","Thank You, Lord, for the knowledge You have given me today. May what I have learned take root in my heart and bear fruit in my life. Mary, Seat of Wisdom, pray for me. Amen."],
+"Doa Malam":["Night Prayer","Most loving God and Father, thank You for all the graces You have given me today. Forgive all the wrongs I have done in thought, word, and deed. Watch over me and my family this night; grant us peaceful rest and protect us from every danger. Into Your hands I commend my spirit. Amen."],
+"Berkat Rumah di Malam Hari (Visita)":["Blessing of the Home at Night (Visit, O Lord)","Visit, we beseech You, O Lord, this dwelling, and drive far from it all the snares of the enemy. Let Your holy angels dwell herein to keep us in peace, and may Your blessing be always upon us. Through Christ our Lord. Amen."],
+"Doa Sebelum Meditasi":["Prayer Before Meditation","My Lord and my God, I firmly believe that You are here, that You see me, that You hear me. I adore You with profound reverence. I ask Your pardon for my sins, and the grace to make this time of prayer fruitful.\n\nMy Immaculate Mother, Saint Joseph my father and lord, my guardian angel, intercede for me.","A short prayer to begin mental prayer or personal meditation."],
+"Doa Sesudah Meditasi":["Prayer After Meditation","I thank You, my God, for the good resolutions, affections, and inspirations You have given me in this meditation. I ask Your help to put them into practice.\n\nMy Immaculate Mother, Saint Joseph my father and lord, my guardian angel, intercede for me.","A closing prayer after mental prayer or personal meditation."],
+"Doa-doa Singkat (Seruan Hati)":["Short Prayers (Aspirations)","Lord, that I may see! (cf. Lk 18:41)\nLord, You know all things; You know that I love You. (cf. Jn 21:17)\nO God, be merciful to me, a sinner. (cf. Lk 18:13)\nThy Kingdom come!\nAll things work together for good! (cf. Rom 8:28)\nI will serve!\nMost Sacred and Merciful Heart of Jesus, grant us peace.\nSweet Heart of Mary, prepare a safe way.\nHoly Mary, our Hope, Seat of Wisdom, pray for us.","Short prayers to say in your heart at any moment of the day."],
+"Tanda Salib":["Sign of the Cross","In the name of the Father, and of the Son, and of the Holy Spirit. Amen."],
+"Bapa Kami":["Our Father","Our Father, who art in heaven, hallowed be Thy name; Thy kingdom come; Thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen."],
+"Salam Maria":["Hail Mary","Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen."],
+"Kemuliaan":["Glory Be","Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen."],
+"Doa Tobat":["Act of Contrition","O my God, I am heartily sorry for having offended You. I deserve Your punishment, above all because I have been unfaithful to You, who are all-loving and so good to me. I detest all my sins, and I firmly resolve, with the help of Your grace, to amend my life and to sin no more. Most merciful God, forgive me, a sinner. Amen."],
+"Saya Mengaku":["I Confess (Confiteor)","I confess to God almighty and to you, my brothers and sisters, that I have sinned in thought and in word, in deed and in omission. I have sinned, I have sinned, I have greatly sinned. Therefore I ask the Blessed Virgin Mary, the angels and saints, and you, my brothers and sisters, to pray for me to the Lord our God."],
+"Syahadat Nikea-Konstantinopel":["Nicene-Constantinopolitan Creed","I believe in one God, the Father Almighty, Maker of heaven and earth, and of all things visible and invisible. And in one Lord Jesus Christ, the only-begotten Son of God, born of the Father before all ages; God of God, Light of Light, true God of true God; begotten, not made; of one substance with the Father, by whom all things were made. Who for us men and for our salvation came down from heaven; and was incarnate by the Holy Spirit of the Virgin Mary, and was made man. He was crucified also for us under Pontius Pilate; He suffered and was buried. And on the third day He rose again according to the Scriptures. He ascended into heaven, and sits at the right hand of the Father. He shall come again with glory to judge the living and the dead; and of His kingdom there shall be no end. And I believe in the Holy Spirit, the Lord and Giver of life, who proceeds from the Father and the Son; who together with the Father and the Son is adored and glorified; who spoke by the Prophets. And one, holy, catholic, and apostolic Church. I confess one baptism for the remission of sins. And I look for the resurrection of the dead, and the life of the world to come. Amen."],
+"Aku Percaya (Syahadat Para Rasul)":["Apostles' Creed","I believe in God, the Father almighty, Creator of heaven and earth; and in Jesus Christ, His only Son, our Lord; who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died, and was buried. He descended into hell; on the third day He rose again from the dead; He ascended into heaven, and is seated at the right hand of God the Father almighty; from thence He shall come to judge the living and the dead. I believe in the Holy Spirit, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen."],
+"Doa kepada Malaikat Pelindung":["Prayer to the Guardian Angel","Angel of God, my guardian dear, to whom God's love commits me here, ever this day be at my side, to light and guard, to rule and guide. Amen."],
+"Doa untuk Paus":["Prayer for the Pope","V: Let us pray for our Pope (say his name).\nR: May the Lord preserve him, and give him life, and make him blessed upon the earth, and deliver him not up to the will of his enemies.\n\nOur Father, Hail Mary, Glory Be.","A traditional prayer for the Holy Father."],
+});
+Object.assign(DOA_EN,{
+"Doa Iman":["Act of Faith","O my God, I believe in You, because You are eternal Truth and the source of all truth. I believe all that You have revealed and teach through the Catholic Church. Increase my faith. Amen."],
+"Doa Harapan":["Act of Hope","O my God, I hope in You, because You are an all-good Father, faithful to Your promises. I hope, through the merits of Jesus Christ, that You will forgive my sins and grant me the grace to live a holy life and eternal happiness in heaven. Strengthen my hope. Amen."],
+"Doa Kasih":["Act of Love","O my God, I love You above all things, because You are the highest good and worthy of all love. For Your sake I love my neighbor as myself. Set my love on fire. Amen."],
+"Te Deum":["Te Deum","We praise Thee, O God; we acknowledge Thee to be the Lord.\nEverlasting Father, all the earth doth worship Thee.\nTo Thee all the Angels, to Thee the heavens and all the Powers,\nto Thee the Cherubim and Seraphim cry out without ceasing:\nHoly, Holy, Holy, Lord God of Hosts.\nHeaven and earth are full of the majesty of Thy glory.\nThe glorious choir of the Apostles,\nthe admirable company of the Prophets,\nthe white-robed army of Martyrs praise Thee.\nThe holy Church throughout all the world doth acknowledge Thee:\nthe Father of infinite majesty;\nThine adorable, true, and only Son;\nand the Holy Spirit, the Comforter.\nThou art the King of glory, O Christ.\nThou art the everlasting Son of the Father.\nWhen Thou tookest upon Thee to deliver man, Thou didst not disdain the Virgin's womb.\nWhen Thou hadst overcome the sting of death, Thou didst open the Kingdom of Heaven to all believers.\nThou sittest at the right hand of God, in the glory of the Father.\nWe believe that Thou shalt come to be our Judge.\nWe therefore pray Thee, help Thy servants, whom Thou hast redeemed with Thy precious blood.\nMake them to be numbered with Thy Saints in glory everlasting.\nO Lord, save Thy people, and bless Thine inheritance.\nGovern them, and lift them up for ever.\nDay by day we magnify Thee,\nand we praise Thy name for ever, world without end.\nVouchsafe, O Lord, this day to keep us without sin.\nHave mercy on us, O Lord, have mercy on us.\nLet Thy mercy, O Lord, be upon us, as we have hoped in Thee.\nIn Thee, O Lord, have I hoped; let me never be confounded."],
+"Adoro te devote":["Adoro te devote","I devoutly adore You, O hidden God,\ntruly present beneath these appearances.\nMy whole heart submits to You,\nfor in contemplating You it fails completely.\n\nSight, touch, and taste are deceived in You,\nbut hearing alone may be safely believed;\nI believe whatever the Son of God has said:\nnothing is truer than this word of Truth.\n\nOn the cross Your divinity alone was hidden,\nbut here Your humanity is hidden too;\nyet believing and confessing both,\nI ask for what the repentant thief asked.\n\nI do not see Your wounds as Thomas did,\nyet I confess You to be my God;\nmake me believe in You ever more,\nhope in You, and love You.\n\nO memorial of the Lord's death!\nLiving Bread that gives life to man!\nGrant my soul to live from You,\nand always to taste Your sweetness.\n\nO loving Pelican, Lord Jesus,\ncleanse me, unclean, with Your Blood,\none drop of which can save\nthe whole world from all its sin.\n\nJesus, whom now I see veiled,\nI pray that what I so long for may come to pass:\nthat, seeing Your face unveiled,\nI may be blessed in the vision of Your glory. Amen."],
+"Pange, lingua (dengan Tantum ergo)":["Pange lingua (with Tantum ergo)","Sing, my tongue, the mystery\nof the glorious Body\nand of the precious Blood,\nwhich the King of nations,\nfruit of a noble womb,\nshed as the price of the world.\n\nGiven to us, born for us\nof a spotless Virgin,\nHe lived in the world,\nsowing the seed of the word,\nand closed His dwelling here\nin a wondrous way.\n\nOn the night of the Last Supper,\nreclining with His brethren,\nhaving fully kept the law\nin the appointed meal,\nHe gives Himself with His own hands\nas food to the Twelve.\n\nThe Word made flesh, by His word,\nmakes true bread His flesh,\nand wine becomes the Blood of Christ;\nand if the senses fail,\nfaith alone suffices\nto strengthen a sincere heart.\n\nTherefore, so great a Sacrament\nlet us bow down and adore;\nlet the old covenant\ngive way to the new rite;\nlet faith supply\nwhat the senses lack.\n\nTo the Father and the Son\nbe praise and jubilation,\nsalvation, honor, power,\nand blessing too;\nto Him who proceeds from both\nbe equal praise. Amen."],
+"Datanglah, ya Roh Kudus":["Come, Holy Spirit","Come, Holy Spirit, fill the hearts of Your faithful and kindle in them the fire of Your love.\n\nV: Send forth Your Spirit, and they shall be created.\nR: And You shall renew the face of the earth.\n\nLet us pray: O God, who have taught the hearts of the faithful by the light of the Holy Spirit, grant that by the same Spirit we may be truly wise and ever rejoice in His consolation. Through Christ our Lord. Amen."],
+"Veni, Creator Spiritus":["Veni, Creator Spiritus","Come, Creator Spirit,\nvisit the souls of Your faithful;\nfill with heavenly grace\nthe hearts that You have made.\n\nYou are called the Comforter,\ngift of God most high,\nliving fountain, fire, love,\nand spiritual anointing.\n\nYou are sevenfold in Your gifts,\nfinger of the Father's right hand,\nthe Father's promised One,\nenriching tongues with speech.\n\nKindle a light in our minds,\npour love into our hearts,\nstrengthen the weakness of our bodies\nwith Your lasting power.\n\nDrive the enemy far away,\nand grant us peace at once;\nwith You as our guide,\nmay we avoid all harm.\n\nThrough You may we know the Father,\nand know the Son as well,\nand believe in You, the Spirit of both,\nfor all time.\n\nGlory be to God the Father,\nand to the Son who rose\nfrom the dead, and to the Comforter,\nfor ever and ever. Amen."],
+"Veni, Sancte Spiritus":["Veni, Sancte Spiritus","Come, Holy Spirit,\nand send from heaven\nthe ray of Your light.\n\nCome, Father of the poor,\ncome, Giver of gifts,\ncome, Light of hearts.\n\nBest of comforters,\nsweet Guest of the soul,\ngentle refreshment.\n\nIn labor You are rest,\nin heat You are coolness,\nin tears You are comfort.\n\nO most blessed Light,\nfill the inmost hearts\nof Your faithful.\n\nWithout Your power\nthere is nothing in man,\nnothing that is blameless.\n\nWash what is soiled,\nwater what is dry,\nheal what is wounded.\n\nBend what is rigid,\nwarm what is cold,\nguide what has gone astray.\n\nGive to Your faithful,\nwho trust in You,\nthe sevenfold holy gifts.\n\nGive the reward of virtue,\ngive a saving end,\ngive everlasting joy. Amen. Alleluia."],
+"Doa Mohon Kemurnian":["Prayer for Purity","Inflame our hearts and minds, O Lord, with the fire of the Holy Spirit, that we may serve You with a chaste body and please You with a clean heart. Through Christ our Lord. Amen.","An ancient prayer from the Church's liturgy."],
+"Malaikat Tuhan (Angelus)":["The Angelus","V: The Angel of the Lord declared unto Mary,\nR: and she conceived of the Holy Spirit.\nHail Mary…\n\nV: Behold the handmaid of the Lord,\nR: be it done unto me according to thy word.\nHail Mary…\n\nV: And the Word was made flesh,\nR: and dwelt among us.\nHail Mary…\n\nV: Pray for us, O holy Mother of God,\nR: that we may be made worthy of the promises of Christ.\n\nLet us pray: Pour forth, we beseech Thee, O Lord, Thy grace into our hearts, that we, to whom the Incarnation of Christ Thy Son was made known by the message of an angel, may by His Passion and Cross be brought to the glory of His Resurrection. Through the same Christ our Lord. Amen."],
+"Ratu Surga (Regina Caeli)":["Queen of Heaven (Regina Caeli)","Queen of heaven, rejoice, alleluia.\nFor He whom you were worthy to bear, alleluia,\nhas risen, as He said, alleluia.\nPray for us to God, alleluia.\n\nV: Rejoice and be glad, O Virgin Mary, alleluia.\nR: For the Lord has truly risen, alleluia.\n\nLet us pray: O God, who gave joy to the world through the resurrection of Your Son, our Lord Jesus Christ, grant, we beseech You, that through His Mother, the Virgin Mary, we may obtain the joys of everlasting life. Through Christ our Lord. Amen.","Prayed during the Easter season in place of the Angelus."],
+"Ingatlah (Memorare)":["Memorare","Remember, O most gracious Virgin Mary, that never was it known that anyone who fled to thy protection, implored thy help, or sought thy intercession was left unaided. Inspired by this confidence, I fly unto thee, O Virgin of virgins, my Mother. To thee do I come, before thee I stand, sinful and sorrowful. O Mother of the Word Incarnate, despise not my petitions, but in thy mercy hear and answer me. Amen."],
+"Rosario Suci":["Holy Rosary","The Rosary is prayed step by step on the Rosary page.","→ Open the interactive Rosary page."],
+"Di Bawah Perlindunganmu (Sub tuum)":["Under Thy Protection (Sub tuum)","We fly to thy protection, O holy Mother of God. Despise not our petitions in our necessities, but deliver us always from all dangers, O glorious and blessed Virgin. Amen."],
+"Terpujilah Kemurnianmu":["Blessed Be Thy Purity","Blessed be thy purity, and blessed for evermore, for all of God delights in such exalted beauty. To thee, heavenly Princess, beloved Virgin Mary, I offer this day my soul, my life, and my heart. Look upon me with compassion; do not leave me, my Mother. Amen.","This prayer comes from Spanish and has no Latin version."],
+"Alma Redemptoris Mater":["Alma Redemptoris Mater","Loving Mother of the Redeemer, who remain the ever-open gate of heaven and star of the sea, help your people who fall yet strive to rise. You who, while nature marveled, gave birth to your holy Creator, Virgin before and after, who received that \"Ave\" from Gabriel's lips: have mercy on us sinners."],
+"Ave, Regina Caelorum":["Ave, Regina Caelorum","Hail, Queen of heaven,\nhail, Lady of the angels;\nhail, root, hail, gate,\nfrom whom light has risen on the world.\n\nRejoice, glorious Virgin,\nlovely beyond all others;\nfarewell, most beautiful,\nand plead for us with Christ."],
+"Magnificat":["Magnificat","My soul doth magnify the Lord,\nand my spirit hath rejoiced in God my Saviour,\nbecause He hath regarded the humility of His handmaid.\nFor behold, from henceforth all generations shall call me blessed,\nbecause He that is mighty hath done great things to me,\nand holy is His name.\nAnd His mercy is from generation unto generations\nto them that fear Him.\nHe hath shewed might in His arm;\nHe hath scattered the proud in the conceit of their heart;\nHe hath put down the mighty from their seat,\nand hath exalted the humble.\nHe hath filled the hungry with good things,\nand the rich He hath sent empty away.\nHe hath received Israel His servant,\nbeing mindful of His mercy,\nas He spoke to our fathers,\nto Abraham and to his seed for ever.\n\nGlory be to the Father, and to the Son, and to the Holy Spirit,\nas it was in the beginning, is now, and ever shall be,\nworld without end. Amen."],
+"Salam, ya Ratu":["Hail, Holy Queen","Hail, holy Queen, Mother of mercy, our life, our sweetness and our hope. To thee do we cry, poor banished children of Eve. To thee do we send up our sighs, mourning and weeping in this valley of tears. Turn then, most gracious advocate, thine eyes of mercy toward us; and after this our exile, show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary.\n\nV: Pray for us, O holy Mother of God.\nR: That we may be made worthy of the promises of Christ."],
+"Penyerahan Diri kepada Maria":["Consecration to Mary","My Queen, my Mother, I give myself entirely to thee. And to show my devotion to thee, I consecrate to thee this day my eyes, my ears, my mouth, my heart, my whole being without reserve. Since I am thine own, good Mother, guard me and defend me as thy property and possession. Amen."],
+"Bunda Berdiri Penuh Duka (Stabat Mater)":["Stabat Mater","The sorrowful Mother stood weeping beside the cross, while her Son hung there.\n\nHer grieving soul, sorrowful and pierced, was pierced by a sword.\n\nHow sad and afflicted was that blessed Mother of the Only-begotten!\n\nThe loving Mother mourned and grieved as she saw the torments of her glorious Son.\n\nWho would not weep to see the Mother of Christ in such great suffering?\n\nWho would not share her sorrow, gazing on Christ's Mother grieving with her Son?\n\nFor the sins of His people she saw Jesus in torment and scourged.\n\nShe saw her beloved Son dying forsaken, as He gave up His spirit.\n\nO Mother, fount of love, let me feel the force of your grief, that I may mourn with you.\n\nMake my heart burn with love for Christ my God, that I may please Him.\n\nHoly Mother, fix the wounds of the Crucified deep within my heart.\n\nLet me share the pains of your wounded Son, who deigned to suffer for me.\n\nLet me weep with you sincerely and suffer with the Crucified as long as I live.\n\nI long to stand with you beside the cross and to join you in your lament.\n\nVirgin most glorious among virgins, do not refuse me; let me mourn with you.\n\nLet me bear the death of Christ, share in His Passion, and ponder His wounds.\n\nLet me be wounded with His wounds, inebriated by the cross and the Blood of your Son.\n\nLest I burn in everlasting fire, defend me, O Virgin, on the day of judgment.\n\nO Christ, when I must leave this world, grant that through Your Mother I may reach the palm of victory.\n\nWhen my body dies, grant my soul the glory of paradise. Amen.","A 13th-century hymn on Mary's sorrow at the foot of the cross, often sung at the Stations of the Cross and on Our Lady of Sorrows (15 September)."],
+});
+Object.assign(DOA_EN,{
+"Doa kepada Santo Yosef (Ad te, beate Ioseph)":["Prayer to Saint Joseph (Ad te, beate Ioseph)","To you, O blessed Joseph, we come in our afflictions. Having implored the help of your most holy Spouse, we confidently ask your protection as well.\n\nBy the love that united you to the Immaculate Virgin Mother of God, and by the fatherly love with which you embraced the Child Jesus, we humbly beg you: look graciously upon the inheritance that Jesus Christ won by His Blood, and help us in our needs with your power and aid.\n\nO most watchful guardian of the Holy Family, protect the chosen people of Jesus Christ. O most loving father, keep far from us every stain of error and corruption. O our mighty protector, be with us from heaven in our struggle against the powers of darkness. And as once you rescued the Child Jesus from deadly danger, so now defend God's holy Church from the snares of the enemy and from all adversity.\n\nShield each one of us always, so that, following your example and sustained by your help, we may live a holy life, die a holy death, and attain eternal happiness in heaven. Amen.","Composed by Pope Leo XIII, traditionally prayed after the Rosary, especially in October."],
+"Doa kepada Santo Yudas Tadeus":["Prayer to Saint Jude Thaddeus","O Saint Jude Thaddeus, holy apostle, faithful servant and friend of Jesus. The Church honors and invokes you throughout the world as patron of difficult cases and of things that seem hopeless.\n\nPray for me, who am in great need. Come to my aid in this distress, that I may receive the consolation and help of heaven in all my difficulties, trials, and sufferings, especially (name your request), and that I may praise God with you and all the saints for ever.\n\nI promise, blessed Saint Jude, to be ever mindful of this great favor of God, to honor you as my patron, and to grow in devotion to you with gratitude. Amen.\n\nSaint Jude Thaddeus, pray for us.","Apostle of Christ, honored as patron of difficult and seemingly hopeless cases."],
+"Doa kepada Santo Antonius dari Padua":["Prayer to Saint Anthony of Padua","O Saint Anthony, gentle and loving saint, your love for God and your compassion for others made you known as a faithful intercessor for all who come to you.\n\nWith great confidence I ask you: pray to God for me, that He may grant my request (name your request), if it is according to His will and good for the salvation of my soul.\n\nWhisper my petition to the Child Jesus, who loved to rest in your arms, and teach me to seek Him above all things. Amen.\n\nShort prayer for lost things:\nGood Saint Anthony, help me find what is lost, and above all, help me never to lose Jesus. Amen.","Franciscan priest and Doctor of the Church, patron of the poor and of lost things."],
+"Doa kepada Santa Rita dari Cascia":["Prayer to Saint Rita of Cascia","O glorious Saint Rita, you are known as patron of impossible cases and intercessor in situations that seem hopeless. As daughter, wife, mother, widow, and nun you bore many sufferings, yet remained faithful, patient, and generous in forgiving.\n\nWith confidence I come to you in this difficulty (name your request). Pray for me to the crucified Jesus, whose thorn you bore on your forehead, that I may obtain the grace I ask, if it is God's will.\n\nTeach me to forgive, to be patient in suffering, and to surrender to God in all things. Amen.","Augustinian nun, patron of impossible cases, of families, and of healed relationships."],
+"Doa kepada Santo Pio dari Pietrelcina (Padre Pio)":["Prayer to Saint Pio of Pietrelcina (Padre Pio)","O Saint Pio of Pietrelcina, you loved the Lord with your whole heart and bore the wounds of His Passion in your body for the salvation of souls. You spent long hours in the confessional reconciling sinners with God.\n\nPray for me, that I too may truly love Jesus, receive the Sacraments of Penance and the Eucharist often, and carry my cross bravely each day. Bring this petition of mine to the Lord (name your request), and obtain for me the grace always to surrender to His will.\n\nStay with me, Saint Pio, and lead me to Jesus. Amen.","Capuchin priest from Italy, known for his prayer, his ministry of Confession, and his sufferings."],
+"Doa kepada Santa Theresia dari Kanak-kanak Yesus":["Prayer to Saint Thérèse of the Child Jesus","O Saint Thérèse of the Child Jesus, little flower of Jesus, you taught the little way of trust and love: doing small everyday things with great love. You promised to spend your heaven doing good on earth.\n\nObtain for me from God the grace I need (name your request), and teach me to trust God as a little child trusts its father.\n\nMay I be faithful in little things, humble, and loving toward others, until I may see God with you in heaven. Amen.","Carmelite nun and Doctor of the Church, patron of the missions."],
+"Doa kepada Santo Fransiskus Xaverius":["Prayer to Saint Francis Xavier","O most loving Saint Francis Xavier, with you I reverently adore the Divine Majesty. I give thanks for the great graces He bestowed on you during your life and for the glory He has given you in heaven.\n\nWith all my heart I ask you to pray for me to the Lord, that above all I may live and die in the state of grace. I also ask for this grace (name your request). But if what I ask is not for the glory of God and the good of my soul, obtain for me what is more profitable for both.\n\nPray also for the Church in our land, which you once visited to proclaim the Gospel. Amen.","Jesuit priest and great missionary who worked in the Moluccas (1546–1547), patron of the missions."],
+"Doa kepada Santo Petrus dan Santo Paulus":["Prayer to Saints Peter and Paul","O holy apostles of Christ, Saint Peter and Saint Paul, pillars of the Church. Peter, the rock on which Christ built His Church, and Paul, apostle to the nations, you gave your lives for the Gospel in Rome.\n\nPray for the holy Church and for the Pope, successor of Saint Peter. Obtain for us a faith as firm as Peter's and a zeal for the Gospel like Paul's, that we may remain faithful to Christ to the end of our lives. Amen.","The two apostles share a feast every 29 June."],
+"Doa kepada Santo Josemaría Escrivá":["Prayer to Saint Josemaría Escrivá","O God, through the mediation of the Blessed Virgin Mary, You granted countless graces to Your priest Saint Josemaría, choosing him as a most faithful instrument to found Opus Dei, a way of sanctification in daily work and in the fulfillment of the ordinary duties of a Christian.\n\nGrant that I too may learn to turn all the circumstances and events of my life into occasions of loving You, and of serving the Church, the Pope, and all souls with joy and simplicity, lighting up the ways of the earth with faith and love.\n\nThrough the intercession of Saint Josemaría, grant me the favor I ask (name your request). Amen.\n\nOur Father, Hail Mary, Glory Be.","For private devotion to Saint Josemaría Escrivá, founder of Opus Dei."],
+"Doa kepada Santa Monika untuk Anak-anak":["Prayer to Saint Monica for Children","O Saint Monica, model of mothers, with tears and unceasing prayer you begged for the conversion of your son Augustine, and God heard you.\n\nI entrust to you my children and my whole family (say their names). Pray for them, that they may know and love God, and if they have drifted from Him, that they may return to Him.\n\nGive me patience and hope like yours, and teach me never to stop praying. Amen.","Mother of Saint Augustine, patron of mothers and families."],
+"Doa kepada Santo Yohanes Maria Vianney untuk Para Imam":["Prayer to Saint John Vianney for Priests","O Saint John Vianney, Curé of Ars and patron of priests, you served your people with prayer, penance, and great love, above all in the Sacraments of Penance and the Eucharist.\n\nPray for our priests, especially our parish priest, that they may be holy, faithful, and loving. Ask the Lord for holy vocations for the Church, and help us support our priests with prayer and love. Amen.","Parish priest of Ars in France, patron of parish priests."],
+"Doa kepada Santo Rafael Malaikat Agung":["Prayer to Saint Raphael the Archangel","O Saint Raphael, archangel, you accompanied Tobias on his journey, healed his father, and led him to the wife God had prepared for him. Your name means \"God heals\".\n\nAccompany me on the journey of my life, protect me from every danger of soul and body, and heal my wounds. Guide me in choosing my path in life according to God's will, and bring this petition before Him (name your request). Amen.","Patron of the sick, of travelers, and of those seeking a spouse (cf. Book of Tobit)."],
+"Doa Medali Santo Benediktus":["Saint Benedict Medal Prayer","May the holy cross be my light;\nlet not the dragon be my guide.\nBegone, Satan! Never tempt me with your vanities.\nWhat you offer me is evil; drink the poison yourself.\n\nV: Pray for us, O holy Father Benedict.\nR: That we may be made worthy of the promises of Christ.","The inscription on the Saint Benedict Medal, prayed for protection from evil."],
+"Novena Santo Andreas (Doa Menjelang Natal)":["Saint Andrew Christmas Novena","Hail and blessed be the hour and moment in which the Son of God was born of the most pure Virgin Mary, at midnight, in Bethlehem, in piercing cold. In that hour vouchsafe, O my God, to hear my prayer and grant my desires (name your request), through the merits of our Savior Jesus Christ and of His blessed Mother. Amen.","Prayed 15 times a day from the feast of Saint Andrew (30 November) until Christmas."],
+"Doa kepada Santo Pelindung (Nama Baptis)":["Prayer to My Patron Saint (Baptismal Name)","O Saint (say the name), my glorious patron. On the day of my baptism I received your name, and you became my intercessor before God.\n\nPray for me, that I may live as a faithful child of God and follow the example of your faith. Protect me from every danger of soul and body, stand by me in difficulty, and lead me to Jesus, until at last I may be united with you in the glory of heaven. Amen.","For the saint whose name we received at baptism or confirmation."],
+});
+{const{OPEN,LAMB,L}=LIT;
+DOA_EN["Litani Santa Perawan Maria (Litani Loreto)"]=["Litany of the Blessed Virgin Mary (Litany of Loreto)",OPEN+"\n\n"+L(`Holy Mary
+Holy Mother of God
+Holy Virgin of all virgins
+Mother of Christ
+Mother of the Church
+Mother of mercy
+Mother of divine grace
+Mother of hope
+Most holy Mother
+Most pure Mother
+Ever-virgin Mother
+Spotless Mother
+Mother worthy of love
+Wonderful Mother
+Mother of good counsel
+Mother of our Creator
+Mother of our Redeemer
+Wise Virgin
+Honored Virgin
+Virgin worthy of glory
+Powerful Virgin
+Generous Virgin
+Faithful Virgin
+Mirror of holiness
+Throne of wisdom
+Source of our joy
+Spiritual vessel
+Glorious vessel
+Vessel of great devotion
+Mystical rose
+Tower of David
+Tower of ivory
+House of gold
+Ark of the covenant
+Gate of heaven
+Morning star
+Health of the sick
+Refuge of sinners
+Comfort of migrants
+Comfort of the sorrowful
+Help of Christians
+Queen of angels
+Queen of patriarchs
+Queen of prophets
+Queen of apostles
+Queen of martyrs
+Queen of confessors
+Queen of virgins
+Queen of all saints
+Queen conceived without original sin
+Queen taken up into heaven
+Queen of the most holy Rosary
+Queen of families
+Queen of peace`,"d")+"\n\n"+LAMB("Lord")+"\n\nV: Pray for us, O holy Mother of God.\nR: That we may be made worthy of the promises of Christ.\n\nLet us pray: Lord God, grant us Your servants, we pray, lasting health of mind and body; and through the prayers of the glorious Virgin Mary, free us from present sorrow and give us everlasting joy. Through Christ our Lord. Amen.","The leader says the invocation; all answer with the part after the comma."];
+}
+{const{OPEN,LAMB,L}=LIT;const NOTE="The leader says the invocation; all answer with the part after the comma.";
+DOA_EN["Litani Hati Kudus Yesus"]=["Litany of the Sacred Heart of Jesus",OPEN+"\n\n"+L(`Heart of Jesus, Son of the eternal Father
+Heart of Jesus, formed by the Holy Spirit in the Virgin Mother's womb
+Heart of Jesus, closely united to the Word of God
+Heart of Jesus, of boundless majesty
+Heart of Jesus, holy temple of God
+Heart of Jesus, dwelling of the Most High
+Heart of Jesus, house of God and gate of heaven
+Heart of Jesus, blazing furnace of love
+Heart of Jesus, home of justice and love
+Heart of Jesus, full of goodness and love
+Heart of Jesus, source of every virtue
+Heart of Jesus, most worthy of all praise
+Heart of Jesus, king and center of all hearts
+Heart of Jesus, holding all the treasures of wisdom and knowledge
+Heart of Jesus, in whom the whole fullness of the Godhead dwells
+Heart of Jesus, in whom the Father is well pleased
+Heart of Jesus, from whose fullness we have all received
+Heart of Jesus, longing of the everlasting hills
+Heart of Jesus, patient and full of mercy
+Heart of Jesus, generous to all who call on You
+Heart of Jesus, source of life and holiness
+Heart of Jesus, atonement for our sins
+Heart of Jesus, filled with insults
+Heart of Jesus, crushed by our offenses
+Heart of Jesus, obedient unto death
+Heart of Jesus, pierced by a lance
+Heart of Jesus, source of all comfort
+Heart of Jesus, our life and resurrection
+Heart of Jesus, our peace and reconciliation
+Heart of Jesus, victim for sinners
+Heart of Jesus, salvation of those who hope in You
+Heart of Jesus, hope of those who die in You
+Heart of Jesus, joy of all the saints`,"k")+"\n\n"+LAMB("Lord")+"\n\nV: Jesus, gentle and humble of heart.\nR: Make our hearts like Your Heart.\n\nLet us pray: Almighty and eternal God, look upon the Heart of Your beloved Son and on the praise and atonement He offers You on behalf of sinners. Be reconciled to us and forgive us who beg for Your mercy, for the sake of Your Son, Jesus Christ, who lives and reigns with You for ever and ever. Amen.",NOTE];
+DOA_EN["Litani Santo Yosef"]=["Litany of Saint Joseph",OPEN+"\n\n"+L(`Holy Mary
+Saint Joseph
+Noble son of David
+Light of the patriarchs
+Spouse of the Mother of God
+Protector of the Redeemer
+Guardian of the pure Virgin
+Foster father of the Son of God
+Watchful defender of Christ
+Servant of Christ
+Minister of salvation
+Head of the Holy Family
+Joseph most just
+Joseph most chaste
+Joseph most prudent
+Joseph most strong
+Joseph most obedient
+Joseph most faithful
+Mirror of patience
+Lover of poverty
+Model of workers
+Glory of home life
+Guardian of virgins
+Pillar of families
+Support in hardship
+Comfort of the afflicted
+Hope of the sick
+Patron of exiles
+Patron of the suffering
+Patron of the poor
+Patron of the dying
+Terror of demons
+Protector of the holy Church`,"d")+"\n\n"+LAMB("Lord")+"\n\nV: The Lord made him master of His house.\nR: And ruler of all His possessions.\n\nLet us pray: O God, in Your unsearchable providence You chose Saint Joseph to be the spouse of Your most holy Mother. Grant that we who honor him as our protector on earth may be worthy to have him as our intercessor in heaven. You who live and reign for ever and ever. Amen.",NOTE];
+}
+{const{LAMB,L}=LIT;const NOTE="The leader says the invocation; all answer with the part after the comma.";
+DOA_EN["Litani Nama Yesus yang Tersuci"]=["Litany of the Most Holy Name of Jesus","Lord, have mercy on us.\nChrist, have mercy on us.\nLord, have mercy on us.\nJesus, hear us.\nJesus, graciously hear our prayer.\n\nGod the Father in heaven, have mercy on us.\nGod the Son, Redeemer of the world, have mercy on us.\nGod the Holy Spirit, have mercy on us.\nMost Holy Trinity, one God, have mercy on us.\n\n"+L(`Jesus, Son of the living God
+Jesus, radiance of the Father's glory
+Jesus, pure and everlasting light
+Jesus, King of glory
+Jesus, sun of justice
+Jesus, Son of the Virgin Mary
+Jesus, worthy of all love
+Jesus, full of wonder
+Jesus, mighty God
+Jesus, Father of the age to come
+Jesus, messenger of the great plan
+Jesus, all-powerful
+Jesus, most patient
+Jesus, most obedient
+Jesus, gentle and humble of heart
+Jesus, lover of purity
+Jesus, who love us
+Jesus, God of peace
+Jesus, source of life
+Jesus, model of every virtue
+Jesus, eager to save souls
+Jesus, our God
+Jesus, our refuge
+Jesus, father of the poor
+Jesus, treasure of the faithful
+Jesus, good shepherd
+Jesus, true light
+Jesus, eternal wisdom
+Jesus, goodness without limit
+Jesus, our way and our life
+Jesus, joy of the angels
+Jesus, king of the patriarchs
+Jesus, master of the apostles
+Jesus, teacher of the evangelists
+Jesus, strength of the martyrs
+Jesus, light of confessors
+Jesus, purity of virgins
+Jesus, crown of all saints`,"k")+"\n\nBe merciful to us, spare us, O Jesus.\nBe merciful to us, graciously hear our prayer, O Jesus.\n\n"+L(`From all evil
+From all sin
+From Your wrath
+From the snares of the devil
+From the spirit of impurity
+From everlasting death
+From neglect of Your inspirations
+By the holy mystery of Your Incarnation
+By Your birth
+By Your childhood
+By Your divine life
+By Your labors
+By Your agony and Passion
+By Your cross and abandonment
+By Your sufferings
+By Your death and burial
+By Your Resurrection
+By Your Ascension into heaven
+By Your institution of the most holy Eucharist
+By Your joys
+By Your glory`,"bj")+"\n\n"+LAMB("Jesus")+"\n\nJesus, hear us.\nJesus, graciously hear our prayer.\n\nLet us pray: Lord Jesus Christ, You said: Ask and you will receive; seek and you will find; knock and the door will be opened to you. Grant us who ask the gift of Your divine love, that we may love You with all our heart, in word and in deed, and never cease to praise You.\nLord, make us always fear and love Your holy Name, for You never cease to guide those You establish in Your love. You who live and reign for ever and ever. Amen.",NOTE];
+DOA_EN["Litani Para Kudus"]=["Litany of the Saints","Lord, have mercy on us.\nChrist, have mercy on us.\nLord, have mercy on us.\n\n"+L(`Holy Mary, Mother of God
+Holy Virgin of all virgins
+Saint Michael
+Holy angels of God
+Saint John the Baptist
+Saint Joseph
+Saint Peter and Saint Paul
+Saint Andrew
+Saint John
+Saint Mary Magdalene
+Saint Stephen
+Saint Ignatius of Antioch
+Saint Lawrence
+Saint Perpetua and Saint Felicity
+Saint Agnes
+Saint Gregory
+Saint Augustine
+Saint Athanasius
+Saint Basil
+Saint Martin
+Saint Benedict
+Saint Francis and Saint Dominic
+Saint Francis Xavier
+Saint John Vianney
+Saint Catherine of Siena
+Saint Teresa of Jesus
+All holy men and women of God`,"d")+"\n\nBe merciful to us, deliver us, O Lord.\n"+L(`From all evil
+From all sin
+From everlasting death
+By Your Incarnation
+By Your death and Resurrection
+By the outpouring of the Holy Spirit`,"bt")+"\n\n"+L(`We are sinners
+Guide and protect Your holy Church
+Keep the Pope and all ministers of the Church faithful in holy service
+Grant true peace and harmony to all nations
+Strengthen and keep us in Your service
+Grant eternal rest to all the faithful departed
+Jesus, Son of the living God`,"m")+"\n\nChrist, hear us.\nChrist, graciously hear our prayer.\n\nLet us pray: Almighty and eternal God, You have power over the living and the dead, and You show mercy to all whom You foreknow will be Yours by faith and good works. We humbly ask that all for whom we pray, whether still in this world or already passed into the life to come, may obtain pardon for all their sins through the prayers of all Your saints and by Your goodness. Through Jesus Christ, Your Son, our Lord, who lives and reigns with You in the unity of the Holy Spirit, God, for ever and ever. Amen.",NOTE];
+}
+{const{OPEN,LAMB,L}=LIT;const NOTE="The leader says the invocation; all answer with the part after the comma.";
+DOA_EN["Litani Darah Mahamulia Yesus"]=["Litany of the Most Precious Blood of Jesus",OPEN+"\n\n"+L(`Blood of Christ, only Son of the eternal Father
+Blood of Christ, Word of God made man
+Blood of Christ, of the new and eternal covenant
+Blood of Christ, falling to the ground in the agony
+Blood of Christ, flowing freely in the scourging
+Blood of Christ, streaming from the crown of thorns
+Blood of Christ, poured out on the cross
+Blood of Christ, price of our salvation
+Blood of Christ, without which there is no forgiveness
+Blood of Christ, drink and cleansing of souls in the Eucharist
+Blood of Christ, river of mercy
+Blood of Christ, victor over the devil
+Blood of Christ, strength of martyrs
+Blood of Christ, steadfastness of confessors
+Blood of Christ, giving growth to virgin souls
+Blood of Christ, strength of those in danger
+Blood of Christ, relief of the heavily burdened
+Blood of Christ, comfort in weeping
+Blood of Christ, hope of the penitent
+Blood of Christ, comfort of the dying
+Blood of Christ, peace and sweetness of hearts
+Blood of Christ, pledge of eternal life
+Blood of Christ, freeing souls from purgatory
+Blood of Christ, most worthy of all glory and honor`,"s")+"\n\n"+LAMB("Lord")+"\n\nV: You have redeemed us, O Lord, by Your Blood.\nR: And made us a kingdom for our God.\n\nLet us pray: Almighty and eternal God, You appointed Your only Son to be the Redeemer of the world and willed to be reconciled by His Blood. Grant that we may so honor this price of our salvation that by its power we are protected from the evils of this life and rejoice in its fruit for ever in heaven. Through Christ our Lord. Amen.",NOTE];
+DOA_EN["Litani Sakramen Mahakudus"]=["Litany of the Most Blessed Sacrament",OPEN+"\n\n"+L(`Living bread come down from heaven
+Hidden God and Savior
+Wheat of the chosen
+Wine that gives growth to virgin souls
+Rich bread, food of kings
+Everlasting sacrifice
+Pure offering
+Spotless Lamb
+Most pure banquet
+Food of angels
+Hidden manna
+Memorial of God's great works
+Bread from heaven
+Word made flesh, dwelling among us
+Holy Host
+Cup of blessing
+Mystery of faith
+Sacrament high and worthy of reverence
+Most holy sacrifice
+True atoning sacrifice for the living and the dead
+Heavenly remedy guarding us from sin
+Most wonderful of miracles
+Holy memorial of the Lord's Passion
+Gift beyond all abundance
+Chief memorial of divine love
+Overflowing of divine generosity
+Most holy and exalted mystery
+Medicine of immortality
+Awesome and life-giving Sacrament
+Bread made flesh by the power of the Word
+Unbloody sacrifice
+Both food and host of the banquet
+Sweetest banquet served by angels
+Sacrament of tender love
+Bond of charity
+Both the one who offers and the one offered
+Spiritual sweetness tasted at its source
+Food of holy souls
+Provision for the journey of those who die in the Lord
+Pledge of future glory`,"k")+"\n\nBe merciful to us, spare us, O Lord.\nBe merciful to us, graciously hear our prayer, O Lord.\n\n"+L(`From receiving Your Body and Blood unworthily
+From the desires of the flesh
+From the desires of the eyes
+From the pride of life
+From every occasion of sin
+By Your longing to eat this Passover with Your disciples
+By Your humility in washing Your disciples' feet
+By Your burning love in instituting this divine Sacrament
+By Your precious Blood left for us on the altar
+By the five wounds of Your most holy Body, received for us`,"bt")+"\n\n"+L(`We are sinners
+Increase and keep our faith, reverence, and devotion toward this wonderful Sacrament
+Lead us to frequent Communion through sincere confession
+Free us from all error, unfaithfulness, and blindness of heart
+Grant us the precious heavenly fruits of this most holy Sacrament
+Strengthen and protect us with this heavenly food at the hour of our death
+Son of God`,"m")+"\n\n"+LAMB("Lord")+"\n\nV: You gave them bread from heaven.\nR: Containing every delight.\n\nLet us pray: O God, in this wonderful Sacrament You left us a memorial of Your Passion. Grant that we may so revere the sacred mysteries of Your Body and Blood that we may always feel within us the fruit of Your redemption. You who live and reign for ever and ever. Amen.","A widely known private devotion. "+NOTE];
+}
+{const{OPEN,L}=LIT;const NOTE="The leader says the invocation; all answer with the part after the comma.";
+DOA_EN["Litani Roh Kudus"]=["Litany of the Holy Spirit",OPEN+"\n\n"+L(`Holy Spirit, proceeding from the Father and the Son
+Holy Spirit, equal to the Father and the Son
+Generous promise of the Father
+Gift of God most high
+Ray of heavenly light
+Author of all good
+Spring of heavenly water
+Consuming fire
+Burning love
+Spiritual anointing
+Spirit of love and truth
+Spirit of wisdom and understanding
+Spirit of counsel and fortitude
+Spirit of knowledge and piety
+Spirit of the fear of the Lord
+Spirit of grace and prayer
+Spirit of peace and gentleness
+Spirit of modesty and sincerity
+Holy Spirit, the Comforter
+Holy Spirit, the Sanctifier
+Holy Spirit, who guide the Church
+Spirit who fill the universe
+Spirit who make us children of God`,"k")+`
+
+Holy Spirit, plant in us a hatred of sin.
+Holy Spirit, come and renew the face of the earth.
+Holy Spirit, pour Your light into our souls.
+Holy Spirit, engrave Your law in our hearts.
+Holy Spirit, set us on fire with Your love.
+Holy Spirit, open to us the treasures of Your grace.
+Holy Spirit, teach us to pray well.
+Holy Spirit, enlighten us with Your heavenly inspirations.
+Holy Spirit, lead us on the way of salvation.
+Holy Spirit, grant us the one knowledge that is needed.
+Holy Spirit, move us to do good.
+Holy Spirit, grant us every virtue.
+Holy Spirit, keep us firm in the truth to the end.
+Holy Spirit, be our everlasting reward.
+
+Lamb of God, who take away the sins of the world, send us Your Holy Spirit.
+Lamb of God, who take away the sins of the world, pour the gifts of the Holy Spirit into our souls.
+Lamb of God, who take away the sins of the world, grant us the Spirit of wisdom and piety.
+
+V: Come, Holy Spirit, fill the hearts of Your faithful.
+R: And kindle in them the fire of Your love.
+
+Let us pray: Merciful Father, may Your divine Spirit enlighten, inflame, and purify us; may He fill us with His heavenly dew and make us fruitful in good works. Through Christ our Lord. Amen.`,"A widely known private devotion. "+NOTE];
+const DM=`flowing from the bosom of the Father
+God's greatest attribute
+mystery beyond understanding
+fountain springing from the mystery of the Most Holy Trinity
+beyond the grasp of any human or angelic mind
+source of all life and happiness
+higher than the heavens
+source of miracles and wonders
+embracing the whole universe
+coming down to earth in the Person of the Word made flesh
+flowing from the open wound of the Heart of Jesus
+kept for us in the Heart of Jesus, above all for sinners
+unfathomable in the institution of the Sacred Host
+in the founding of the holy Church
+in the Sacrament of Baptism
+in our justification through Jesus Christ
+accompanying us throughout our life
+embracing us above all at the hour of death
+granting us eternal life
+with us at every moment
+shielding us from the fire of hell
+in the conversion of hardened sinners
+astonishing the angels, beyond the reach of the saints
+unfathomable in all the mysteries of God
+lifting us out of every misery
+source of our happiness and joy
+calling us from nothing into being
+embracing all the works of His hands
+crown of all God's works
+enfolding all of us
+sweet relief for troubled hearts
+only hope of despairing souls
+rest of hearts and peace amid fear
+delight and joy of holy souls
+awakening hope when all hope is gone`.split("\n").map(x=>`Divine Mercy, ${x}, Jesus, I trust in You.`).join("\n");
+DOA_EN["Litani Kerahiman Ilahi"]=["Litany of Divine Mercy",DM+"\n\nLet us pray: Eternal God, Your mercy is without limit and the treasury of Your compassion never runs dry. Look on us with love and increase Your mercy in us, so that in hard moments we may not despair or lose heart, but surrender with full trust to Your holy will, which is Love and Mercy itself. Amen.","From the Diary of Saint Faustina. The leader says the invocation; all answer \"Jesus, I trust in You.\""];
+DOA_EN["Litani Kerendahan Hati"]=["Litany of Humility","O Jesus, gentle and humble of heart, hear me.\n\n"+`the wish to be valued
+the wish to be loved
+the wish to be flattered
+the wish to be honored
+the wish to be praised
+the wish to be put before others
+the wish to be asked for my opinion
+the wish to be approved
+the fear of being shamed
+the fear of being looked down on
+the fear of being corrected
+the fear of being slandered
+the fear of being forgotten
+the fear of being laughed at
+the fear of being treated unfairly
+the fear of being suspected`.split("\n").map(x=>`From ${x}, free me, O Jesus.`).join("\n")+"\n\n"+`others may be loved more than I
+others may be valued more than I
+in the eyes of the world others may grow and I may become less
+others may be chosen and I set aside
+others may be praised and I go unnoticed
+others may be put before me in everything
+others may become holier than I, provided that I too become as holy as You wish`.split("\n").map(x=>`That ${x}, Jesus, give me the grace to desire it.`).join("\n")+"\n\nAmen.","Composed by Cardinal Rafael Merry del Val. May be prayed alone or together."];
+}
+Object.assign(DOA_EN,{
+"Doa St. Thomas Aquinas sebelum Misa":["Saint Thomas Aquinas' Prayer Before Mass","Almighty and eternal God, behold, I come to the Sacrament of Your only Son, our Lord Jesus Christ. I come as one who is sick to the physician of life, as one unclean to the fountain of mercy, as one blind to the light of eternal glory, as one poor and needy to the Lord of heaven and earth.\n\nSo I ask Your boundless generosity: heal my weakness, wash away my uncleanness, give light to my blindness, enrich my poverty, and clothe my nakedness, so that I may receive the Bread of angels, the King of kings and Lord of lords, with reverence and humility, with sorrow and devotion, with purity and faith, and with the purpose and intention that serve the salvation of my soul.\n\nGrant, I pray, that I may receive not only the sacrament of the Lord's Body and Blood, but also its fruit and power. Most gentle God, let me so receive the Body of Your only Son, our Lord Jesus Christ, which He took from the Virgin Mary, that I may be worthy to be joined to His mystical Body and counted among His members.\n\nMost loving Father, grant that one day I may gaze for ever, face to face, on Your beloved Son, whom I now receive hidden on the journey of this life; who lives and reigns with You in the unity of the Holy Spirit, God, for ever and ever. Amen."],
+"Doa kepada Santa Perawan Maria sebelum Misa":["Prayer to the Blessed Virgin Mary Before Mass","Mother of tenderness and mercy, Blessed Virgin Mary, I, a poor and unworthy sinner, take refuge in you with all my heart and feeling. I appeal to your love: as you stood beside your most sweet Son as He hung on the cross, so kindly stand beside me, a poor sinner, and beside all the priests offering the Sacrifice here and throughout the holy Church today, so that with the help of your grace we may offer a worthy and pleasing sacrifice before the most high and undivided Trinity. Amen."],
+"Doa kepada Santo Yosef sebelum Misa":["Prayer to Saint Joseph Before Mass","Blessed are you, Saint Joseph, to whom it was given not only to see and hear God, whom many kings longed to see and hear but did not, but also to carry Him, kiss Him, clothe Him, and keep Him safe.\n\nV: Pray for us, Saint Joseph.\nR: That we may be made worthy of the promises of Christ.\n\nLet us pray: O God, You have given us a royal priesthood. We ask that, as Saint Joseph was worthy to touch and carry with reverence Your only Son, born of the Virgin Mary, so You may make us serve Your holy altar with clean hearts and blameless deeds, that today we may worthily receive the most holy Body and Blood of Your Son, and hereafter gain an eternal reward. Through Christ our Lord. Amen."],
+"Komuni Batin":["Spiritual Communion","My Jesus, I believe that You are truly present in the Most Blessed Sacrament. I love You above all things and long to receive You into my soul. Since I cannot receive You sacramentally now, come at least spiritually into my heart. I embrace You as if You were already here, and unite myself wholly to You. Never let me be separated from You. Amen.","Prayed when one cannot receive Communion, for example while following Mass from home."],
+"Jiwa Kristus (Anima Christi)":["Soul of Christ (Anima Christi)","Soul of Christ, make me holy.\nBody of Christ, save me.\nBlood of Christ, fill me.\nWater from the side of Christ, wash me.\nPassion of Christ, strengthen me.\nO good Jesus, hear me.\nWithin Your wounds, hide me.\nDo not let me be parted from You.\nFrom the evil enemy, defend me.\nAt the hour of my death, call me,\nand bid me come to You,\nthat with Your saints I may praise You,\nnow and for ever. Amen."],
+"Doa kepada Santo Mikael":["Prayer to Saint Michael","Saint Michael the Archangel, defend us in the day of battle. Be our protection against the wickedness and snares of the devil. May God subdue him, we humbly pray. And you, prince of the heavenly host, by the power of God, cast into hell Satan and the other evil spirits who roam through the world seeking the ruin of souls. Amen."],
+"Doa di Hadapan Yesus Tersalib":["Prayer Before a Crucifix","O good and most sweet Jesus, I kneel before You. With all my soul I beg You to fix deep in my heart a lively faith, hope, and love, true sorrow for my sins, and a firm will to amend my life. With deep love and sorrow I consider Your five wounds, recalling what the prophet David said of You, good Jesus: \"They have pierced My hands and My feet; they have numbered all My bones.\""],
+"Doa St. Thomas Aquinas sesudah Misa":["Saint Thomas Aquinas' Prayer After Mass","I give You thanks, Lord, holy Father, almighty and eternal God. You have been pleased to feed me, a sinner and Your unworthy servant, with the Body and Blood of Your Son, our Lord Jesus Christ, not because of any merit of mine, but only because of Your mercy.\n\nI pray that this holy communion may not bring me judgment, but be a saving plea for pardon. May it be for me the armor of faith and the shield of good will; may it take away my faults, quench disordered desires, and increase in me love, patience, humility, obedience, and every virtue. May it be a firm defense against the snares of all enemies, seen and unseen; calm every stirring of my heart, of body and of spirit; unite me firmly to You, the one true God; and bring my life to a blessed end.\n\nI pray too that You lead me, a sinner, to that banquet beyond words, where You, with Your Son and the Holy Spirit, are for Your saints true light, full contentment, everlasting joy, perfect gladness, and endless happiness. Through Christ our Lord. Amen.","A prayer of thanksgiving after receiving Communion."],
+"Persembahan Diri (Suscipe)":["Self-Offering (Suscipe)","Take, Lord, all my freedom. Take my memory, my understanding, and my entire will. All that I am and all that I have is Your gift; I give it all back to You and hand it over wholly to Your will. Give me only Your love and Your grace, and I am rich enough and ask for nothing more. Amen.","A prayer of self-offering from the Spiritual Exercises of Saint Ignatius of Loyola."],
+"Doa kepada Santo Yosef sesudah Misa":["Prayer to Saint Joseph After Mass","Saint Joseph, guardian and father of virgins, to your faithful care were entrusted Jesus Christ, Purity itself, and Mary, Virgin of virgins. By these two persons so dear to you, Jesus and Mary, I earnestly beg you: keep me from every stain, so that with a spotless mind, a clean heart, and a chaste body I may always serve Jesus and Mary faithfully. Amen.","A traditional prayer for purity of heart."],
+});
+Object.assign(DOA_EN,{
+"Jalan Salib":["Stations of the Cross","At each station:\nV: We adore You, O Christ, and we bless You.\nR: Because by Your holy cross You have redeemed the world.\n\nI. Jesus is condemned to death\nII. Jesus takes up His cross\nIII. Jesus falls the first time\nIV. Jesus meets His Mother\nV. Simon of Cyrene helps Jesus\nVI. Veronica wipes the face of Jesus\nVII. Jesus falls the second time\nVIII. Jesus comforts the women who weep for Him\nIX. Jesus falls the third time\nX. Jesus is stripped of His garments\nXI. Jesus is nailed to the cross\nXII. Jesus dies on the cross\nXIII. Jesus is taken down from the cross\nXIV. Jesus is laid in the tomb\n\nEach station ends with the Our Father, Hail Mary, and Glory Be."],
+"Doa Sebelum Makan":["Grace Before Meals","Bless us, O Lord, and these Your gifts, which we are about to receive from Your bounty. Through Christ our Lord. Amen."],
+"Doa Sesudah Makan":["Grace After Meals","We give You thanks, almighty God, for all Your benefits, who live and reign for ever and ever. Amen."],
+"Doa Santo Andreas kepada Salib (O bona Crux)":["Saint Andrew's Prayer to the Cross (O bona Crux)","Hail, good Cross, made beautiful by the Lord's body; long desired, truly loved, sought without rest, and now made ready for my longing heart. Take me from among men and give me back to my Master, so that through you He may receive me, who through you redeemed me.","By tradition, spoken by Saint Andrew on seeing the cross of his martyrdom. His feast is 30 November."],
+"Penyerahan kepada Hati Kudus Yesus":["Consecration to the Sacred Heart of Jesus","Most sweet Jesus, Redeemer of the human race, look on us as we humbly kneel before Your altar. We are Yours and wish to remain Yours. But to be more closely united with You, each of us today freely consecrates himself to Your Most Sacred Heart.\n\nMany have never known You; many have rejected You by ignoring Your commandments. Have mercy on them all, merciful Jesus, and draw them to Your holy Heart.\n\nBe King, O Lord, not only of the faithful who have never left You, but also of the prodigal children who have gone far from You; may they soon return to their Father's house. Be King of those led astray by mistaken views or kept apart by division; call them back to the truth and unity of faith, so that there may be one flock and one Shepherd.\n\nGrant Your Church freedom and protection; give peace and order to all nations; and may one cry ring out from end to end of the earth: Praise to the divine Heart that brought about our salvation; to it be glory and honor for ever. Amen.","An act of consecration taught by Popes Leo XIII and Pius XI, usually prayed on the Solemnity of the Sacred Heart and on First Fridays."],
+"Istirahat Kekal":["Eternal Rest","V: Eternal rest grant unto them, O Lord.\nR: And let perpetual light shine upon them.\nV: May they rest in peace.\nR: Amen.\n\nMay the souls of all the faithful departed, through the mercy of God, rest in peace. Amen."],
+"Doa untuk Orang Tua yang Telah Meninggal":["Prayer for Deceased Parents","O God, You commanded us to honor father and mother. In Your kindness have mercy on the souls of my father and mother, forgive their sins, and let me one day see them in the joy of eternal light. Through Christ our Lord. Amen."],
+"Dari Jurang yang Dalam (Mazmur 130)":["Out of the Depths (Psalm 130)","Out of the depths I cry to You, O Lord;\nLord, hear my voice.\nLet Your ears be attentive\nto the voice of my pleading.\n\nIf You, O Lord, should mark our guilt,\nLord, who could stand?\nBut with You is forgiveness,\nand because of Your law I wait for You, O Lord.\n\nMy soul waits for His word,\nmy soul hopes in the Lord.\nFrom the morning watch until night,\nlet Israel hope in the Lord.\n\nFor with the Lord there is mercy,\nand with Him plentiful redemption.\nHe it is who will redeem Israel\nfrom all its iniquities.\n\nV: Eternal rest grant unto them, O Lord.\nR: And let perpetual light shine upon them.","A penitential psalm traditionally prayed for the souls of the faithful departed."],
+"Datanglah, Para Kudus Allah (Subvenite)":["Come to Help, Saints of God (Subvenite)","Come to help, you saints of God; come to meet, you angels of the Lord: receive this soul and present it before the Most High.\n\nV: May Christ, who called you, receive you, and may the angels lead you to Abraham's side.\nR: Receive this soul and present it before the Most High.\nV: Eternal rest grant unto him, O Lord, and let perpetual light shine upon him.\nR: Present this soul before the Most High.","A responsory prayed right after someone has died."],
+});
+const MYSEN={
+ gembira:{adj:"Joyful",nama:"Joyful Mysteries",items:[["The Annunciation","humility"],["The Visitation","love of neighbor"],["The Nativity of our Lord","poverty of spirit"],["The Presentation in the Temple","obedience"],["The Finding of Jesus in the Temple","perseverance in seeking God"]]},
+ terang:{adj:"Luminous",nama:"Luminous Mysteries",items:[["The Baptism of Jesus in the Jordan","openness to the Holy Spirit"],["The Wedding at Cana","trust in Jesus through Mary"],["The Proclamation of the Kingdom and the Call to Conversion","conversion of heart"],["The Transfiguration","desire for holiness"],["The Institution of the Eucharist","love of the Eucharist"]]},
+ sedih:{adj:"Sorrowful",nama:"Sorrowful Mysteries",items:[["The Agony in the Garden","sorrow for sin"],["The Scourging at the Pillar","mortification"],["The Crowning with Thorns","humility and courage"],["The Carrying of the Cross","patience"],["The Crucifixion and Death of our Lord","surrender to God"]]},
+ mulia:{adj:"Glorious",nama:"Glorious Mysteries",items:[["The Resurrection","faith"],["The Ascension","hope"],["The Descent of the Holy Spirit","the gifts of the Holy Spirit"],["The Assumption of Mary","devotion to Mary"],["The Coronation of Mary","perseverance to the end"]]}};
+const TEN={"Tanda Salib":"Sign of the Cross","Aku Percaya":"Apostles' Creed","Bapa Kami":"Our Father","Salam Maria":"Hail Mary","Kemuliaan":"Glory Be","Ya Yesus yang baik":"O My Jesus","Salam, ya Ratu":"Hail, Holy Queen","Doa Penutup":"Closing Prayer"};
+const CAT_EN={harian:["Daily Prayers","Morning, night, study, and work"],umum:["Common Prayers","Sign of the Cross, Our Father, Creed, Act of Contrition"],tritunggal:["The Holy Trinity","Te Deum, Acts of Faith, Hope, and Love"],ekaristi:["Eucharistic Adoration","Adoro te devote, Pange lingua, Tantum ergo"],rohkudus:["The Holy Spirit","Come, Holy Spirit; Veni Creator"],maria:["Our Lady","Angelus, Regina Caeli, Memorare, Magnificat"],santo:["The Saints","Saint Joseph, Jude Thaddeus, Anthony, Rita, Padre Pio, and more"],litani:["Litanies","Our Lady, the Saints, Sacred Heart, Precious Blood, Blessed Sacrament, and more"],sebelummisa:["Before Mass","Preparing for the Eucharist, Spiritual Communion"],misa:["After Mass","Soul of Christ, Saint Michael, Prayer Before a Crucifix"],lain:["Other Prayers","Stations of the Cross, grace at meals"],arwah:["For the Departed","Eternal rest, prayer for parents"]};
+for(const k in P)if(DOA_EN[{salib:"Tanda Salib",akupercaya:"Aku Percaya (Syahadat Para Rasul)",bapakami:"Bapa Kami",salammaria:"Salam Maria",kemuliaan:"Kemuliaan",salamratu:"Salam, ya Ratu"}[k]])P[k]=[P[k][0],P[k][1],DOA_EN[{salib:"Tanda Salib",akupercaya:"Aku Percaya (Syahadat Para Rasul)",bapakami:"Bapa Kami",salammaria:"Salam Maria",kemuliaan:"Kemuliaan",salamratu:"Salam, ya Ratu"}[k]][1]];
+P.fatima=[P.fatima[0],P.fatima[1],"O my Jesus, forgive us our sins, save us from the fires of hell; lead all souls to heaven, especially those most in need of Your mercy."];
+P.penutup=[P.penutup[0],P.penutup[1],"Let us pray: O God, whose only-begotten Son, by His life, death, and resurrection, has won for us the rewards of eternal salvation; grant, we pray, that by meditating on these mysteries of the most holy Rosary of the Blessed Virgin Mary, we may imitate what they contain and obtain what they promise. Through Christ our Lord. Amen."];
+
 const IMG={gembira:"img/gembira.jpg",terang:"img/pembaptisan.jpg",sedih:"img/pieta-bouguereau.jpg",mulia:"img/kebangkitan.jpg"};
 const CPOS={santo:"center 25%",sebelummisa:"50% 60%",litani:"center 30%",arwah:"center 15%"};
 const CIMG={santo:"img/semua-orang-kudus.jpg",litani:"img/litani.jpg",sebelummisa:"img/sebelum-misa.jpg",harian:"img/doa-malam.jpg",umum:"img/doa-umum.jpg",tritunggal:"img/tritunggal.jpg",ekaristi:"img/monstrans.jpg",rohkudus:"img/pentakosta.jpg",maria:"img/maria.jpg",misa:"img/misa.jpg",lain:"img/jalan-salib.jpg",arwah:"img/arwah-kristus.jpg"};
@@ -863,11 +1378,15 @@ function paintFs(){document.querySelectorAll("[data-fs]").forEach(b=>b.disabled=
 document.querySelectorAll("[data-fs]").forEach(b=>b.onclick=e=>{e.stopPropagation();fs=Math.min(FSMAX,Math.max(FSMIN,+(fs+0.12*b.dataset.fs).toFixed(2)));store.set("fs2",fs);applyPrefs();paintFs();fitStep()});
 paintFs();
 burger.onclick=()=>menu.classList.toggle("open");
-function paintLang(){document.querySelectorAll("#langSeg button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang))}
+const T=(id,en)=>lang==="en"?en:id;
+function paintLang(){document.querySelectorAll("#langSeg button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+  document.querySelectorAll("[data-en]").forEach(el=>{if(el.dataset.id==null)el.dataset.id=el.innerHTML;el.innerHTML=lang==="en"?el.dataset.en:el.dataset.id});
+  document.querySelectorAll("[data-en-ph]").forEach(el=>{if(el.dataset.idPh==null)el.dataset.idPh=el.placeholder;el.placeholder=lang==="en"?el.dataset.enPh:el.dataset.idPh});
+  window.beadZoom&&window.over!=null&&(beadZoom.textContent=window.over?T("Perbesar","Zoom in"):T("Lihat semua","See all"))}
 paintLang();
 langSeg.onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;lang=b.dataset.l;store.set("lang",lang);paintLang();
   const open=[...document.querySelectorAll("#cats details")].map((d,i)=>d.open?i:-1).filter(i=>i>=0);
-  renderDoa(q.value);document.querySelectorAll("#cats details").forEach((d,i)=>{if(open.includes(i))d.open=true});show();fitStep()};
+  renderDoa(q.value);document.querySelectorAll("#cats details").forEach((d,i)=>{if(open.includes(i))d.open=true});sideNavRender();chooserRender();show();fitStep()};
 
 /* beranda */
 const now=new Date(),today=now.getDay(),todayKey=BYDAY[today];
@@ -888,26 +1407,28 @@ document.addEventListener("click",e=>{
 
 /* doa */
 function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
-sideNav.innerHTML=CATS.map(c=>`<a href="#doa" data-cat="${c.id}">${c.nama}</a>`).join("");
+const catName=c=>lang==="en"&&CAT_EN[c.id]?CAT_EN[c.id]:[c.nama,c.desc];
+function sideNavRender(){sideNav.innerHTML=CATS.map(c=>`<a href="#doa" data-cat="${c.id}">${catName(c)[0]}</a>`).join("")}
+sideNavRender();
 sideNav.addEventListener("click",e=>{const a=e.target.closest("[data-cat]");if(!a)return;e.preventDefault();pendingCat=null;const el=document.getElementById("cat-"+a.dataset.cat);el&&el.scrollIntoView({behavior:"smooth"})});
 function renderDoa(qs=""){
   qs=qs.trim().toLowerCase();
   cats.innerHTML=CATS.map(c=>{
-    const items=c.items.filter(i=>!qs||(i[0]+" "+i[1]+" "+(i[2]||"")).toLowerCase().includes(qs));
+    const items=c.items.filter(i=>!qs||(i[0]+" "+i[1]+" "+(i[2]||"")+" "+(DOA_EN[i[0]]||[]).join(" ")).toLowerCase().includes(qs));
     if(!items.length)return"";
-    return `<div class="cat" id="cat-${c.id}"><div class="cat-h"><img src="${CIMG[c.id]}" alt=""${CPOS[c.id]?` style="object-position:${CPOS[c.id]}"`:""}><div><h2>${c.nama}</h2><p>${c.desc}</p></div></div>`+items.map(([t,xi,xl,note,link])=>{
-      const x=(lang==="la"&&xl)?xl:xi, nl=lang==="la"&&!xl;
-      return `<details${qs?" open":""}><summary><span>${esc(t)}</span>${nl?'<span class="tag">Hanya Indonesia</span>':''}</summary>
-      <div class="body"><div class="ptext${/^\p{L}\p{Ll}/u.test(x)&&x.split("\n")[0].length>80?" dropcap":""}" lang="${(lang==="la"&&xl)?"la":"id"}">${esc(x)}</div>
+    return `<div class="cat" id="cat-${c.id}"><div class="cat-h"><img src="${CIMG[c.id]}" alt=""${CPOS[c.id]?` style="object-position:${CPOS[c.id]}"`:""}><div><h2>${catName(c)[0]}</h2><p>${catName(c)[1]}</p></div></div>`+items.map(([t0,xi,xl,note0,link])=>{
+      const e=lang==="en"&&DOA_EN[t0],t=e?e[0]:t0,note=e?(e[2]||""):note0,x=e?e[1]:(lang==="la"&&xl)?xl:xi,xlang=e?"en":(lang==="la"&&xl)?"la":"id",nl=(lang==="la"&&!xl)||(lang==="en"&&!e);
+      return `<details${qs?" open":""} data-t="${esc(t0)}"><summary><span>${esc(t)}</span>${nl?`<span class="tag">${T("Hanya Indonesia","Indonesian only")}</span>`:''}</summary>
+      <div class="body"><div class="ptext${/^\p{L}\p{Ll}/u.test(x)&&x.split("\n")[0].length>80?" dropcap":""}" lang="${xlang}">${esc(x)}</div>
       ${note?`<div class="note">${link?`<a href="#${link}">${esc(note)}</a>`:esc(note)}</div>`:""}
-      ${link?"":`<button class="copy" data-copy="${encodeURIComponent(t+"\n\n"+x)}">Salin teks</button>`}</div></details>`}).join("")+`</div>`;
-  }).join("")||`<p style="color:var(--muted);margin-top:24px">Doa tidak ditemukan.</p>`;
+      ${link?"":`<button class="copy" data-copy="${encodeURIComponent(t+"\n\n"+x)}">${T("Salin teks","Copy text")}</button>`}</div></details>`}).join("")+`</div>`;
+  }).join("")||`<p style="color:var(--muted);margin-top:24px">${T("Doa tidak ditemukan.","No prayer found.")}</p>`;
 }
 q.addEventListener("input",()=>renderDoa(q.value));
 cats.addEventListener("click",async e=>{
   const b=e.target.closest("[data-copy]");if(!b)return;
-  try{await navigator.clipboard.writeText(decodeURIComponent(b.dataset.copy));b.textContent="Tersalin ✓"}catch(err){b.textContent="Gagal menyalin"}
-  setTimeout(()=>b.textContent="Salin teks",1800);
+  try{await navigator.clipboard.writeText(decodeURIComponent(b.dataset.copy));b.textContent=T("Tersalin ✓","Copied ✓")}catch(err){b.textContent=T("Gagal menyalin","Could not copy")}
+  setTimeout(()=>b.textContent=T("Salin teks","Copy text"),1800);
 });
 renderDoa();
 
@@ -915,22 +1436,22 @@ renderDoa();
 function buildSteps(key){
   const m=MYS[key],s=[];
   const add=(title,text,bead,extra={})=>s.push({title,text,bead,...extra});
-  add("Tanda Salib",P.salib,"cross",{sec:"Pembukaan"});
-  add("Aku Percaya",P.akupercaya,"cross",{sec:"Pembukaan"});
-  add("Bapa Kami",P.bapakami,"p1",{sec:"Pembukaan"});
-  ["iman","harapan","kasih"].forEach((v,i)=>add("Salam Maria",P.salammaria,"p"+(i+2),{sec:"Pembukaan",count:`${i+1}/3 · untuk ${v}`}));
-  add("Kemuliaan",P.kemuliaan,"p4",{sec:"Pembukaan"});
+  add("Tanda Salib",P.salib,"cross",{sec:"Pembukaan",secEn:"Opening"});
+  add("Aku Percaya",P.akupercaya,"cross",{sec:"Pembukaan",secEn:"Opening"});
+  add("Bapa Kami",P.bapakami,"p1",{sec:"Pembukaan",secEn:"Opening"});
+  ["iman","harapan","kasih"].forEach((v,i)=>add("Salam Maria",P.salammaria,"p"+(i+2),{sec:"Pembukaan",secEn:"Opening",count:`${i+1}/3 · untuk ${v}`,countEn:`${i+1}/3 · for ${["faith","hope","charity"][i]}`}));
+  add("Kemuliaan",P.kemuliaan,"p4",{sec:"Pembukaan",secEn:"Opening"});
   for(let d=0;d<5;d++){
-    const big=d===0?"p5":"L"+(d*11),myst={n:d+1,txt:m.items[d][0]},sec=`Peristiwa ${d+1} dari 5`;
-    add(`Peristiwa ${ORD[d]}`,[`${m.items[d][0]}.\n\nMarilah kita mohon ${m.items[d][1]}.`,`${ORDLA[d]} mysterium ${MYSLA[key].adj}:\n${MYSLA[key].items[d]}.`],big,{sec,myst,announce:true,ord:d});
-    add("Bapa Kami",P.bapakami,big,{sec,myst});
-    for(let k=1;k<=10;k++)add("Salam Maria",P.salammaria,"L"+(d*11+k),{sec,myst,count:`${k}/10`});
-    add("Kemuliaan",P.kemuliaan,"L"+(d*11+10),{sec,myst});
-    add("Ya Yesus yang baik",P.fatima,"L"+(d*11+10),{sec,myst});
+    const big=d===0?"p5":"L"+(d*11),myst={n:d+1,txt:m.items[d][0]},sec=`Peristiwa ${d+1} dari 5`,secEn=`Mystery ${d+1} of 5`;
+    add(`Peristiwa ${ORD[d]}`,[`${m.items[d][0]}.\n\nMarilah kita mohon ${m.items[d][1]}.`,`${ORDLA[d]} mysterium ${MYSLA[key].adj}:\n${MYSLA[key].items[d]}.`,`${MYSEN[key].items[d][0]}.\n\nLet us pray for ${MYSEN[key].items[d][1]}.`],big,{sec,secEn,myst,announce:true,ord:d});
+    add("Bapa Kami",P.bapakami,big,{sec,secEn,myst});
+    for(let k=1;k<=10;k++)add("Salam Maria",P.salammaria,"L"+(d*11+k),{sec,secEn,myst,count:`${k}/10`});
+    add("Kemuliaan",P.kemuliaan,"L"+(d*11+10),{sec,secEn,myst});
+    add("Ya Yesus yang baik",P.fatima,"L"+(d*11+10),{sec,secEn,myst});
   }
-  add("Salam, ya Ratu",P.salamratu,"L0",{sec:"Penutup"});
-  add("Doa Penutup",P.penutup,"L0",{sec:"Penutup"});
-  add("Tanda Salib",P.salib,"cross",{sec:"Penutup",end:true});
+  add("Salam, ya Ratu",P.salamratu,"L0",{sec:"Penutup",secEn:"Closing"});
+  add("Doa Penutup",P.penutup,"L0",{sec:"Penutup",secEn:"Closing"});
+  add("Tanda Salib",P.salib,"cross",{sec:"Penutup",secEn:"Closing",end:true});
   return s;
 }
 const NS="http://www.w3.org/2000/svg";
@@ -974,7 +1495,7 @@ const NS="http://www.w3.org/2000/svg";
   BEADPOS.cross=[cx,CT+72];
   // kamera: geser dan skala elemen svg dengan CSS transform (dikerjakan GPU)
   const box=svg.parentNode,zoomFor=(id,vw,vh)=>Math.min(3,Math.max(vh<240?1.9:1.45,Math.min(vw,vh)/(id==="cross"?175:115)));
-  let k0=1,Smax=1,cw=W,ch=H,over=false;
+  let k0=1,Smax=1,cw=W,ch=H,over=false;window.over=false;
   const layout=()=>{cw=box.clientWidth;ch=box.clientHeight;if(!cw)return false;k0=Math.max(cw/W,ch/H);Smax=zoomFor("L1",cw/k0,ch/k0);svg.style.width=W*k0*Smax+"px";svg.style.height=H*k0*Smax+"px";return true};
   window.focusBead=(id,instant)=>{const p=BEADPOS[id];if(!p)return;glow.setAttribute("cx",p[0]);glow.setAttribute("cy",p[1]);glow.setAttribute("r",id==="cross"?44:id==="L0"?30:20);
     if(!svg.style.width)instant=true;
@@ -983,25 +1504,30 @@ const NS="http://www.w3.org/2000/svg";
     if(instant)svg.style.transition="none";
     svg.style.transform=`translate(${(cw/2-x*k0*s).toFixed(1)}px,${(ch/2-y*k0*s).toFixed(1)}px) scale(${(s/Smax).toFixed(4)})`;
     if(instant){svg.getBoundingClientRect();svg.style.transition=""}};
-  window.toggleBeadView=()=>{over=!over;beadZoom.textContent=over?"Perbesar":"Lihat semua";beadZoom.setAttribute("aria-pressed",over);focusBead(steps[rs.i].bead)};
+  window.toggleBeadView=()=>{over=!over;window.over=over;beadZoom.textContent=over?T("Perbesar","Zoom in"):T("Lihat semua","See all");beadZoom.setAttribute("aria-pressed",over);focusBead(steps[rs.i].bead)};
 })();
 function moveHalo(id){focusBead(id)}
 let rs=store.get("rosario",{key:todayKey,i:0,day:now.toDateString()});
 if(rs.day!==now.toDateString()||!MYS[rs.key])rs={key:todayKey,i:0,day:now.toDateString()};
 let steps=buildSteps(rs.key);
 function chooserRender(){
-  chooser.innerHTML=["gembira","terang","sedih","mulia"].map(k=>`<button class="${k===rs.key?"on":""}" data-k="${k}">${MYS[k].nama.replace("Peristiwa ","")}${k===todayKey?' <small>· hari ini</small>':''}</button>`).join("");
+  chooser.innerHTML=["gembira","terang","sedih","mulia"].map(k=>`<button class="${k===rs.key?"on":""}" data-k="${k}">${lang==="en"?MYSEN[k].adj:MYS[k].nama.replace("Peristiwa ","")}${k===todayKey?` <small>· ${T("hari ini","today")}</small>`:''}</button>`).join("");
   mysImg.src=IMG[rs.key];mysImg.alt=MYS[rs.key].nama;
 }
 chooser.onclick=e=>{const b=e.target.closest("[data-k]");if(!b||b.dataset.k===rs.key)return;rs.key=b.dataset.k;rs.i=0;steps=buildSteps(rs.key);chooserRender();show();fitStep()};
+/* teks satu langkah sesuai bahasa: id=0, la=1, en=2 */
+function view(st){
+  const li=lang==="la"?1:lang==="en"?2:0,en=li===2,la=li===1;
+  const t=st.announce?(la?"Mysterium "+ORDLA[st.ord].toLowerCase():en?`The ${["First","Second","Third","Fourth","Fifth"][st.ord]} ${MYSEN[rs.key].adj} Mystery`:st.title):(la?TL[st.title]:en?TEN[st.title]:0)||st.title;
+  const m=st.myst&&!st.announce?`<div class="mystery"><span class="label">${la?MYS[rs.key].la:en?MYSEN[rs.key].nama:MYS[rs.key].nama} · ${st.myst.n}</span><b>${la?MYSLA[rs.key].items[st.myst.n-1]:en?MYSEN[rs.key].items[st.myst.n-1][0]:st.myst.txt}</b></div>`:"";
+  return {t,m,x:st.text[li]||st.text[0],l:["id","la","en"][li],sec:en&&st.secEn||st.sec,count:en&&st.countEn||st.count||""};
+}
 function show(){
-  const st=steps[rs.i],la=lang==="la"&&Array.isArray(st.text);
-  posLabel.textContent=st.sec;posCount.textContent=st.count||"";
-  stepTitle.textContent=la&&st.announce?"Mysterium "+ORDLA[st.ord].toLowerCase():(la&&TL[st.title]?TL[st.title]:st.title);
-  stepMystery.innerHTML=st.myst&&!st.announce?`<div class="mystery"><span class="label">${lang==="la"?MYS[rs.key].la:MYS[rs.key].nama} · ${st.myst.n}</span><b>${lang==="la"?MYSLA[rs.key].items[st.myst.n-1]:st.myst.txt}</b></div>`:"";
-  stepText.textContent=Array.isArray(st.text)?st.text[la?1:0]:st.text;stepText.lang=la?"la":"id";
+  const st=steps[rs.i],v=view(st);
+  posLabel.textContent=v.sec;posCount.textContent=v.count;
+  stepTitle.textContent=v.t;stepMystery.innerHTML=v.m;stepText.textContent=v.x;stepText.lang=v.l;
   prog.style.width=((rs.i+1)/steps.length*100)+"%";
-  prevBtn.disabled=rs.i===0;nextBtn.textContent=st.end?"Selesai ✓":"Lanjut ›";
+  prevBtn.disabled=rs.i===0;nextBtn.textContent=st.end?T("Selesai ✓","Finish ✓"):T("Lanjut ›","Next ›");
   const done=new Set(steps.slice(0,rs.i).map(s=>s.bead));
   beadSvg.querySelectorAll(".bead,.cross,.medal").forEach(el=>el.classList.remove("cur","done"));
   done.forEach(b=>{const el=document.getElementById("b-"+b);el&&el.classList.add("done")});
@@ -1014,12 +1540,9 @@ function fitStep(){
   const c=stepCard,w=c.getBoundingClientRect().width;if(!w)return;
   const k=c.cloneNode(true);k.removeAttribute("id");k.removeAttribute("aria-live");
   k.style.cssText=`position:absolute;visibility:hidden;left:-9999px;top:0;width:${w}px;min-height:0`;c.parentNode.appendChild(k);
-  const T=k.querySelector("#stepTitle"),M=k.querySelector("#stepMystery"),X=k.querySelector("#stepText"),PL=k.querySelector("#posLabel"),PC=k.querySelector("#posCount"),seen=new Set();let mx=0;
-  steps.forEach(st=>{const la=lang==="la"&&Array.isArray(st.text);
-    const t=la&&st.announce?"Mysterium "+ORDLA[st.ord].toLowerCase():(la&&TL[st.title]?TL[st.title]:st.title);
-    const m=st.myst&&!st.announce?`<div class="mystery"><span class="label">${lang==="la"?MYS[rs.key].la:MYS[rs.key].nama} · ${st.myst.n}</span><b>${lang==="la"?MYSLA[rs.key].items[st.myst.n-1]:st.myst.txt}</b></div>`:"";
-    const x=Array.isArray(st.text)?st.text[la?1:0]:st.text,key=t+"|"+m+"|"+x+"|"+st.sec+"|"+(st.count||"");if(seen.has(key))return;seen.add(key);
-    PL.textContent=st.sec;PC.textContent=st.count||"";T.textContent=t;M.innerHTML=m;X.textContent=x;mx=Math.max(mx,k.offsetHeight)});
+  const TT=k.querySelector("#stepTitle"),M=k.querySelector("#stepMystery"),X=k.querySelector("#stepText"),PL=k.querySelector("#posLabel"),PC=k.querySelector("#posCount"),seen=new Set();let mx=0;
+  steps.forEach(st=>{const v=view(st),key=v.t+"|"+v.m+"|"+v.x+"|"+v.sec+"|"+v.count;if(seen.has(key))return;seen.add(key);
+    PL.textContent=v.sec;PC.textContent=v.count;TT.textContent=v.t;M.innerHTML=v.m;X.textContent=v.x;mx=Math.max(mx,k.offsetHeight)});
   k.remove();c.style.minHeight=mx+"px";
 }
 let fitT;addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(()=>{fitStep();focusBead(steps[rs.i].bead,true)},150)});
@@ -1033,7 +1556,7 @@ document.addEventListener("keydown",e=>{
   if(e.key===" "||e.key==="ArrowRight"){e.preventDefault();next()}
   if(e.key==="ArrowLeft"){e.preventDefault();prev()}
 });
-chooserRender();show();
+chooserRender();show();paintLang();
 
 
 /* pemeriksaan batin (tanda tidak disimpan) */
@@ -1099,7 +1622,7 @@ function route(){
     const want=pendingOpen.split("|");pendingOpen=null;pendingCat=null;
     if(q.value){q.value="";renderDoa()}
     let first=null;
-    document.querySelectorAll("#cats details").forEach(d=>{const t=d.querySelector("summary span").textContent;d.open=want.includes(t);if(d.open&&!first)first=d});
+    document.querySelectorAll("#cats details").forEach(d=>{const t=d.dataset.t;d.open=want.includes(t);if(d.open&&!first)first=d});
     first&&setTimeout(()=>{first.scrollIntoView({behavior:"smooth",block:"start"});first.querySelector("summary").focus({preventScroll:true})},80);
   }else if(v==="doa"&&pendingCat){const el=document.getElementById("cat-"+pendingCat);pendingCat=null;el&&setTimeout(()=>el.scrollIntoView({behavior:"smooth"}),60)}
 }
