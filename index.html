@@ -1700,7 +1700,7 @@ function prev(){if(rs.i>0){rs.i--;show();audioOn&&playStep()}}
 nextBtn.onclick=next;prevBtn.onclick=prev;stepCard.onclick=next;beadZoom.onclick=toggleBeadView;
 resetBtn.onclick=e=>{e.preventDefault();rs.i=0;show();audioOn&&playStep()};
 /* audio Rosario: klip per doa; doa tanpa rekaman ditahan selama waktu baca */
-const AU={"Aku Percaya":"credo","Bapa Kami":"pater","Salam Maria":"ave","Ya Yesus yang baik":"fatima","Salam, ya Ratu":"salve"};
+const AU={"Tanda Salib":"salib","Aku Percaya":"credo","Bapa Kami":"pater","Salam Maria":"ave","Ya Yesus yang baik":"fatima","Salam, ya Ratu":"salve"};
 const PLAY='<path d="M8 5v14l11-7z"/>',PAUSE='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
 const au=new Audio();let audioOn=false,holdT;
 const readSecs=st=>Math.max(3,view(st).x.length/14);
