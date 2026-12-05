@@ -166,6 +166,9 @@ section.block.alt{background:var(--alt)}
 .controls{position:sticky;bottom:0;display:flex;gap:10px;padding:14px 0;background:linear-gradient(transparent,var(--bg) 30%)}
 .controls .btn{flex:1;text-align:center}
 .controls .btn.light{flex:0 0 auto}
+.controls .play{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.controls .play[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+@media(max-width:480px){.controls{gap:8px}.controls .btn{padding-left:12px;padding-right:12px;letter-spacing:.06em;white-space:nowrap}}
 .hint{text-align:center;font-size:.82rem;color:var(--muted)}
 
 /* DOA */
@@ -509,6 +512,7 @@ footer .copy-r{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding
         </div>
         <div class="controls">
           <button class="btn light" id="prevBtn" data-en="‹ Back">‹ Kembali</button>
+          <button class="btn light play" id="playBtn" aria-pressed="false"><svg id="playIco" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"></svg><span id="playLbl">Putar</span></button>
           <button class="btn" id="nextBtn">Lanjut ›</button>
         </div>
         <div class="hint"><span data-en="Space bar / right arrow to continue">Tombol spasi / panah kanan untuk lanjut</span> · <a href="#" id="resetBtn" data-en="Start over">Mulai ulang</a></div>
@@ -1344,15 +1348,23 @@ Object.assign(DOA_EN,{
 "Datanglah, Para Kudus Allah (Subvenite)":["Come to Help, Saints of God (Subvenite)","Come to help, you saints of God; come to meet, you angels of the Lord: receive this soul and present it before the Most High.\n\nV: May Christ, who called you, receive you, and may the angels lead you to Abraham's side.\nR: Receive this soul and present it before the Most High.\nV: Eternal rest grant unto him, O Lord, and let perpetual light shine upon him.\nR: Present this soul before the Most High.","A responsory prayed right after someone has died."],
 });
 const MYSEN={
- gembira:{adj:"Joyful",nama:"Joyful Mysteries",items:[["The Annunciation","humility"],["The Visitation","love of neighbor"],["The Nativity of our Lord","poverty of spirit"],["The Presentation in the Temple","obedience"],["The Finding of Jesus in the Temple","perseverance in seeking God"]]},
- terang:{adj:"Luminous",nama:"Luminous Mysteries",items:[["The Baptism of Jesus in the Jordan","openness to the Holy Spirit"],["The Wedding at Cana","trust in Jesus through Mary"],["The Proclamation of the Kingdom and the Call to Conversion","conversion of heart"],["The Transfiguration","desire for holiness"],["The Institution of the Eucharist","love of the Eucharist"]]},
+ gembira:{adj:"Joyful",nama:"Joyful Mysteries",items:[["The Annunciation","humility"],["The Visitation","love of neighbor"],["The Nativity","poverty of spirit"],["The Presentation in the Temple","obedience"],["The Finding of Jesus in the Temple","perseverance in seeking God"]]},
+ terang:{adj:"Luminous",nama:"Luminous Mysteries",items:[["The Baptism of Jesus in the Jordan","openness to the Holy Spirit"],["The Wedding Feast at Cana","trust in Jesus through Mary"],["The Proclamation of the Kingdom of God","conversion of heart"],["The Transfiguration","desire for holiness"],["The Institution of the Eucharist","love of the Eucharist"]]},
  sedih:{adj:"Sorrowful",nama:"Sorrowful Mysteries",items:[["The Agony in the Garden","sorrow for sin"],["The Scourging at the Pillar","mortification"],["The Crowning with Thorns","humility and courage"],["The Carrying of the Cross","patience"],["The Crucifixion and Death of our Lord","surrender to God"]]},
- mulia:{adj:"Glorious",nama:"Glorious Mysteries",items:[["The Resurrection","faith"],["The Ascension","hope"],["The Descent of the Holy Spirit","the gifts of the Holy Spirit"],["The Assumption of Mary","devotion to Mary"],["The Coronation of Mary","perseverance to the end"]]}};
+ mulia:{adj:"Glorious",nama:"Glorious Mysteries",items:[["The Resurrection","faith"],["The Ascension","hope"],["The Descent of the Holy Spirit","the gifts of the Holy Spirit"],["The Assumption","devotion to Mary"],["The Coronation of Mary","perseverance to the end"]]}};
 const TEN={"Tanda Salib":"Sign of the Cross","Aku Percaya":"Apostles' Creed","Bapa Kami":"Our Father","Salam Maria":"Hail Mary","Kemuliaan":"Glory Be","Ya Yesus yang baik":"O My Jesus","Salam, ya Ratu":"Hail, Holy Queen","Doa Penutup":"Closing Prayer"};
 const CAT_EN={harian:["Daily Prayers","Morning, night, study, and work"],umum:["Common Prayers","Sign of the Cross, Our Father, Creed, Act of Contrition"],tritunggal:["The Holy Trinity","Te Deum, Acts of Faith, Hope, and Love"],ekaristi:["Eucharistic Adoration","Adoro te devote, Pange lingua, Tantum ergo"],rohkudus:["The Holy Spirit","Come, Holy Spirit; Veni Creator"],maria:["Our Lady","Angelus, Regina Caeli, Memorare, Magnificat"],santo:["The Saints","Saint Joseph, Jude Thaddeus, Anthony, Rita, Padre Pio, and more"],litani:["Litanies","Our Lady, the Saints, Sacred Heart, Precious Blood, Blessed Sacrament, and more"],sebelummisa:["Before Mass","Preparing for the Eucharist, Spiritual Communion"],misa:["After Mass","Soul of Christ, Saint Michael, Prayer Before a Crucifix"],lain:["Other Prayers","Stations of the Cross, grace at meals"],arwah:["For the Departed","Eternal rest, prayer for parents"]};
 for(const k in P)if(DOA_EN[{salib:"Tanda Salib",akupercaya:"Aku Percaya (Syahadat Para Rasul)",bapakami:"Bapa Kami",salammaria:"Salam Maria",kemuliaan:"Kemuliaan",salamratu:"Salam, ya Ratu"}[k]])P[k]=[P[k][0],P[k][1],DOA_EN[{salib:"Tanda Salib",akupercaya:"Aku Percaya (Syahadat Para Rasul)",bapakami:"Bapa Kami",salammaria:"Salam Maria",kemuliaan:"Kemuliaan",salamratu:"Salam, ya Ratu"}[k]][1]];
 P.fatima=[P.fatima[0],P.fatima[1],"O my Jesus, forgive us our sins, save us from the fires of hell; lead all souls to heaven, especially those most in need of Your mercy."];
 P.penutup=[P.penutup[0],P.penutup[1],"Let us pray: O God, whose only-begotten Son, by His life, death, and resurrection, has won for us the rewards of eternal salvation; grant, we pray, that by meditating on these mysteries of the most holy Rosary of the Blessed Virgin Mary, we may imitate what they contain and obtain what they promise. Through Christ our Lord. Amen."];
+
+// Rosary texts follow the recorded audio exactly.
+P.salammaria[2]="Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.";
+P.salamratu[2]="Hail, Holy Queen, Mother of Mercy, our life, our sweetness and our hope. To thee do we cry, poor banished children of Eve. To thee do we send up our sighs, mourning and weeping in this valley of tears. Turn then, most gracious advocate, thine eyes of mercy toward us, and after this our exile, show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary.\n\nV: Pray for us, O Holy Mother of God.\nR: That we may be made worthy of the promises of Christ.";
+P.bapakami[2]="Our Father, who art in heaven, hallowed be thy name. Thy kingdom come, thy will be done, on earth as it is in heaven. Give us this day our daily bread, and forgive us our trespasses, as we forgive those who trespass against us. And lead us not into temptation, but deliver us from evil. Amen.";
+P.akupercaya[2]="I believe in God, the Father almighty, creator of heaven and earth. I believe in Jesus Christ, his only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died and was buried. He descended into hell. On the third day he rose again from the dead. He ascended into heaven, and is seated at the right hand of God the Father almighty. From there he will come to judge the living and the dead. I believe in the Holy Spirit, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.";
+P.fatima[1]="O mi Iesu, dimitte nobis debita nostra, libera nos ab igne inferni, conduc in caelum omnes animas, praesertim eas quae misericordiae tuae maxime indigent.";
+P.fatima[2]="O my Jesus, forgive us our sins, save us from the fires of hell, lead all souls to heaven, especially those in most need of thy mercy.";
 const KAT_EN={};
 Object.assign(KAT_EN,{
 wahyu:["Revelation and Faith","How we come to know God",[
@@ -1520,7 +1532,7 @@ function paintLang(){langSel.value=lang;document.documentElement.lang=lang;docum
 paintLang();
 langSel.onchange=()=>{lang=langSel.value;store.set("lang",lang);paintLang();paintDate();
   const open=[...document.querySelectorAll("#cats details")].map((d,i)=>d.open?i:-1).filter(i=>i>=0);
-  renderDoa(q.value);document.querySelectorAll("#cats details").forEach((d,i)=>{if(open.includes(i))d.open=true});sideNavRender();renderKat(kq.value);paintHome();paintEx();window.paintSeni&&paintSeni();chooserRender();show();fitStep()};
+  renderDoa(q.value);document.querySelectorAll("#cats details").forEach((d,i)=>{if(open.includes(i))d.open=true});paintPlay();audioOn&&playStep();sideNavRender();renderKat(kq.value);paintHome();paintEx();window.paintSeni&&paintSeni();chooserRender();show();fitStep()};
 
 /* beranda */
 const now=new Date(),today=now.getDay(),todayKey=BYDAY[today];
@@ -1650,7 +1662,7 @@ function chooserRender(){
   chooser.innerHTML=["gembira","terang","sedih","mulia"].map(k=>`<button class="${k===rs.key?"on":""}" data-k="${k}">${lang==="en"?MYSEN[k].adj:MYS[k].nama.replace("Peristiwa ","")}${k===todayKey?` <small>· ${T("hari ini","today")}</small>`:''}</button>`).join("");
   mysImg.src=IMG[rs.key];mysImg.alt=MYS[rs.key].nama;
 }
-chooser.onclick=e=>{const b=e.target.closest("[data-k]");if(!b||b.dataset.k===rs.key)return;rs.key=b.dataset.k;rs.i=0;steps=buildSteps(rs.key);chooserRender();show();fitStep()};
+chooser.onclick=e=>{const b=e.target.closest("[data-k]");if(!b||b.dataset.k===rs.key)return;rs.key=b.dataset.k;rs.i=0;steps=buildSteps(rs.key);chooserRender();show();fitStep();audioOn&&playStep()};
 /* teks satu langkah sesuai bahasa: id=0, la=1, en=2 */
 function view(st){
   const li=lang==="la"?1:lang==="en"?2:0,en=li===2,la=li===1;
@@ -1683,10 +1695,26 @@ function fitStep(){
 }
 let fitT;addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(()=>{fitStep();focusBead(steps[rs.i].bead,true)},150)});
 document.fonts&&document.fonts.ready.then(fitStep);
-function next(){if(rs.i<steps.length-1){rs.i++;show()}else{rs.i=0;show();location.hash="#beranda"}}
-function prev(){if(rs.i>0){rs.i--;show()}}
+function next(){if(rs.i<steps.length-1){rs.i++;show();audioOn&&playStep()}else{setAudio(false);rs.i=0;show();location.hash="#beranda"}}
+function prev(){if(rs.i>0){rs.i--;show();audioOn&&playStep()}}
 nextBtn.onclick=next;prevBtn.onclick=prev;stepCard.onclick=next;beadZoom.onclick=toggleBeadView;
-resetBtn.onclick=e=>{e.preventDefault();rs.i=0;show()};
+resetBtn.onclick=e=>{e.preventDefault();rs.i=0;show();audioOn&&playStep()};
+/* audio Rosario: klip per doa; doa tanpa rekaman ditahan selama waktu baca */
+const AU={"Aku Percaya":"credo","Bapa Kami":"pater","Salam Maria":"ave","Ya Yesus yang baik":"fatima","Salam, ya Ratu":"salve"};
+const PLAY='<path d="M8 5v14l11-7z"/>',PAUSE='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
+const au=new Audio();let audioOn=false,holdT;
+const readSecs=st=>Math.max(3,view(st).x.length/14);
+function clipFor(st){if(st.announce)return lang==="en"?`audio/en/${rs.key}_${st.ord+1}.mp3`:null;const k=AU[st.title];return k?`audio/${lang}/${k}.mp3`:null}
+function hold(){holdT=setTimeout(advance,readSecs(steps[rs.i])*1000)}
+function playStep(){clearTimeout(holdT);au.pause();if(!audioOn)return;const src=clipFor(steps[rs.i]);
+  if(src){au.src=src;au.play().catch(()=>audioOn&&hold())}else hold()}
+au.onended=()=>{holdT=setTimeout(advance,800)};
+au.onerror=()=>{audioOn&&hold()};
+function advance(){if(!audioOn)return;if(rs.i>=steps.length-1){setAudio(false);return}rs.i++;show();playStep()}
+function paintPlay(){playLbl.textContent=audioOn?T("Jeda","Pause"):T("Putar","Play");playIco.innerHTML=audioOn?PAUSE:PLAY;playBtn.setAttribute("aria-pressed",audioOn)}
+function setAudio(on){audioOn=on;paintPlay();on?playStep():(clearTimeout(holdT),au.pause())}
+playBtn.onclick=()=>setAudio(!audioOn);paintPlay();
+addEventListener("hashchange",()=>{if(location.hash!=="#rosario"&&audioOn)setAudio(false)});
 document.addEventListener("keydown",e=>{
   if(!document.getElementById("v-rosario").classList.contains("on")||e.target.tagName==="INPUT")return;
   if(e.key===" "||e.key==="ArrowRight"){e.preventDefault();next()}
